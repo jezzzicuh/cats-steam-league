@@ -36,6 +36,7 @@ def test_a_clean_repo_passes(repo):
 @pytest.mark.parametrize("name, text, expected", [
     ("docs.md", "key=SECRETKEY", "docs.md contains the Steam key"),
     ("site/data.json", "SECRETKEY", "site/data.json contains the Steam key"),
+    ("docs.md", "https://discord.com/api/" + "webhooks/123/abc", "docs.md contains a Discord webhook"),
     ("site/data-2026.json", ANN, "site/data-2026.json contains a Steam ID"),
     ("site/data.json", ANN, "site/data.json contains a Steam ID"),
     ("docs.md", "ask realname", "docs.md contains line 1 of private/never-publish.txt"),

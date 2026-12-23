@@ -536,7 +536,21 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
     }
 
 
-def main():
+def at_moment(facts, progress, when):
+    """Return (facts, progress) as they stood at a moment in the past, for build()."""
+    exclusions, unlocks, milestones, rarity, games, state = facts
+    later = Counter((u["player"], str(u["app_id"])) for u in unlocks if u["time"] > when)
+    before = {
+        player: {a: {**g, "unlocked": g["unlocked"] - later[player, a]} for a, g in theirs.items()}
+        for player, theirs in progress.items()
+    }
+    unlocks = [u for u in unlocks if u["time"] <= when]
+    milestones = [m for m in milestones if m["time"] <= when]
+    return [exclusions, unlocks, milestones, rarity, games, {**state, "last_run": when}], before
+
+
+def load():
+    """Return (league, players, facts, progress) from config/ and data/."""
     config, data = ROOT / "config", ROOT / "data"
     league = read_json(config / "league.json", None)
     players = read_json(config / "players.json", None)
@@ -558,7 +572,12 @@ def main():
         read_json(data / "games.json", {}),
         read_json(data / "state.json", {"players": {}}),
     ]
-    progress = read_json(data / "progress.json", {})
+    return league, players, facts, read_json(data / "progress.json", {})
+
+
+def main():
+    data = ROOT / "data"
+    league, players, facts, progress = load()
     season, earlier = pick_seasons(league, facts[-1].get("last_run", 0))
     site = ROOT / "site"
     site.mkdir(exist_ok=True)

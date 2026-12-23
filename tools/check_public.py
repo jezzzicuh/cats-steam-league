@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "src"))
 from steam import KeyRejected, load_key
 
+WEBHOOK = re.compile(r"discord(?:app)?\.com/api/webhooks/\d+")
 STEAM_ID = re.compile(r"7656119\d{10}")
 HAS_STEAM_IDS = ("data/", "config/players.json")  # the only places they belong
 
@@ -39,6 +40,8 @@ def problems(root, key, words):
         text = (root / name).read_bytes().decode("utf-8", "ignore")
         if key and key in text:
             found.append(f"{name} contains the Steam key")
+        if WEBHOOK.search(text):
+            found.append(f"{name} contains a Discord webhook")
         ids = {i for i in STEAM_ID.findall(text) if not i.endswith("000000000")}  # made-up ones
         if ids and not name.startswith(HAS_STEAM_IDS):
             found.append(f"{name} contains a Steam ID")

@@ -6,6 +6,8 @@
   },
   "late_days": 7,
   "locked": false,
+  "site": "https://jezzzicuh.github.io/cats-steam-league/",
+  "first_weekly_post": "2027-01-04",
   "full_scan_every_days": 7,
   "scoring": {
     "grind_max_per_game": 75,

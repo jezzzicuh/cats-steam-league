@@ -11,6 +11,10 @@ on:
         description: Scan every game, not only the ones played since last time
         type: boolean
         default: false
+      weekly:
+        description: Send last week's summary to Discord now, as a test
+        type: boolean
+        default: false
 
 # Two runs never overlap: the second one waits.
 concurrency:
@@ -62,6 +66,13 @@ jobs:
         env:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
         run: python tools/check_public.py
+      # Posts on the first update of each week. A Discord problem never stops the scores.
+      - name: Weekly summary
+        continue-on-error: true
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          NOW: ${{ inputs.weekly && '--now' || '' }}
+        run: python src/weekly.py $NOW
       - name: Save the data
         run: |
           git config user.name "github-actions[bot]"

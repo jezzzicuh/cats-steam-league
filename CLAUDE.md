@@ -40,6 +40,9 @@ Numbers live in `config/league.json`; voted-out games go in `config/exclusions.j
   hasn't been shown yet in this repo, its commit messages or its logs.
 - **Trophies on player pages:** who held each badge is worked out again for every day of the season, always under the
   current rules, so nothing about it is saved. Past badges show once held for `past_min_days` in total.
+- **Weekly summary:** `src/weekly.py` posts to Discord on the first update of each week (Monday, Pacific) and remembers
+  it in `data/weekly.json`. `--preview 2026-12-21` prints one without sending. The webhook is the secret
+  `DISCORD_WEBHOOK`: never print it, and never say which extra slot opened.
 - Rarity is frozen once per season per achievement, for the whole group. Missing rarity
   scores 0 and is retried.
 - Ties share the title. Excluded games count for nothing.
