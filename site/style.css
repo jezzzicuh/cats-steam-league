@@ -160,8 +160,20 @@ button.name { padding: 0; }
 /* Lists and player pages */
 .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 56px); }
 .facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin: 6px 0 26px; }
-.facts strong { display: block; font-size: 30px; font-weight: 800; line-height: 1.1; }
-.facts span { color: var(--dim); font-size: 15px; }
+.facts > div { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; }
+.facts strong { display: block; font-size: 24px; font-weight: 800; line-height: 1.15; margin: 4px 0; overflow-wrap: anywhere; }
+.facts span { display: block; color: var(--dim); font-size: 15px; line-height: 1.35; overflow-wrap: anywhere; }
+#player-count { color: var(--dim); margin-bottom: 14px; }
+#shelf { display: flex; flex-wrap: wrap; gap: 18px 40px; margin: 10px 0 34px; }
+#shelf h4 { margin: 0 0 8px; font-size: 15px; font-weight: 500; color: var(--dim); }
+#shelf ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px 24px; }
+#shelf li { display: flex; align-items: center; gap: 10px; }
+#shelf svg { width: 52px; height: 52px; flex: none; }
+#shelf li b, #shelf li small { display: block; line-height: 1.3; }
+#shelf small { color: var(--dim); font-size: 14px; max-width: 25ch; }
+#shelf .faded svg { width: 38px; height: 38px; filter: grayscale(1); opacity: .6; }
+#shelf .faded b { font-weight: 500; }
+#shelf .next { flex-basis: 100%; }
 .log { list-style: none; padding: 0; margin: 8px 0 28px; }
 .log li { border-bottom: 1px solid var(--line); padding: 9px 0; overflow-wrap: break-word; }
 .log small, .log p { color: var(--dim); font-size: 14px; }
@@ -197,7 +209,9 @@ footer { color: var(--dim); font-size: 15px; }
   .slot { padding: 4px; }
   .slot.open { flex-direction: column; gap: 2px; font-size: 13px; text-align: center; padding: 6px 4px; }
   .two, .rules { grid-template-columns: minmax(0, 1fr); }
-  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .facts > div { padding: 12px; }
+  .facts strong { font-size: 20px; }
 }
 @media (max-width: 620px) {
   th, td { padding: 9px 4px; font-size: 14px; }

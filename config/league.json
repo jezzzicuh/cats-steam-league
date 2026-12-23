@@ -26,6 +26,7 @@
     "work_end_hour": 17,
     "work_min_unlocks": 25,
     "grass_min_unlocks": 10,
-    "crew_max_percent": 1
+    "crew_max_percent": 1,
+    "past_min_days": 7
   }
 }

@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
-from score import build, card, leaders, pick_seasons, rarity_points, rarity_tier, season_titles, title_results
+from score import best_standing, build, card, leaders, pick_seasons, rarity_points, rarity_tier, season_titles, title_results
 
 LEAGUE = json.loads((Path(__file__).parent.parent / "config" / "league.json").read_text())
 # Fixed here, so tuning the real config doesn't break the tests.
@@ -22,7 +22,7 @@ LEAGUE["scoring"] = {
 LEAGUE["badges"] = {
     "night_end_hour": 5, "night_min_unlocks": 25, "min_achievements": 10, "commitment_wait_days": 14,
     "commitment_min_games": 5, "work_start_hour": 9, "work_end_hour": 17,
-    "work_min_unlocks": 25, "grass_min_unlocks": 10, "crew_max_percent": 1,
+    "work_min_unlocks": 25, "grass_min_unlocks": 10, "crew_max_percent": 1, "past_min_days": 7,
 }
 LEAGUE["rarity_tiers"] = {"legendary": 1, "epic": 5, "rare": 10}
 LEAGUE["locked"], LEAGUE["late_days"] = False, 7
@@ -467,3 +467,53 @@ def test_later_unlocks_do_not_change_an_old_seasons_badges(league):
     league.unlock("Ann", app_id=1, when=at(2027, 2, 1))
     league.progress["Ann"]["1"]["unlocked"] = 2
     assert league.badge("commitment", season="2026", now=at(2027, 3, 1))["rows"] == before
+
+
+# --- Player pages ---
+
+
+def page(league, name="Ann", **options):
+    return next(p for p in league.result(**options)["players"] if p["name"] == name)
+
+
+def test_a_badge_shows_when_it_was_won_and_who_had_it_before(league):
+    league.unlock("Ann", 3, when=at(2027, 6, 1, 12))
+    league.unlock("Bob", 5, when=at(2027, 6, 20, 12))
+    now = at(2027, 6, 30, 12)
+    held = {b["id"]: b["since"] for b in page(league, "Bob", now=now)["trophies"]["badges"]}
+    assert held["busy_day"] == at(2027, 6, 21) - 1  # the end of June 20
+    assert page(league, "Ann", now=now)["trophies"]["past_badges"] == [{"id": "busy_day", "days": 19}]
+
+
+def test_winning_a_badge_back_starts_a_new_spell(league):
+    for player, count, day in (("Ann", 3, 1), ("Bob", 5, 10), ("Ann", 7, 20)):
+        league.unlock(player, count, when=at(2027, 6, day, 12))
+    trophies = page(league, now=at(2027, 6, 30, 12))["trophies"]
+    assert {b["id"]: b["since"] for b in trophies["badges"]}["busy_day"] == at(2027, 6, 21) - 1
+    assert trophies["past_badges"] == []
+
+
+def test_badges_held_for_less_than_a_week_are_left_out(league):
+    league.unlock("Ann", 3, when=at(2027, 6, 1, 12))
+    league.unlock("Bob", 5, when=at(2027, 6, 7, 12))
+    assert page(league, now=at(2027, 6, 30))["trophies"]["past_badges"] == []
+
+
+def test_only_finished_months_are_trophies(league):
+    league.unlock("Ann", when=at(2027, 5, 30))
+    league.unlock("Ann", when=JUNE)
+    assert page(league, now=at(2027, 6, 12))["trophies"]["months"]["grind"] == ["2027-05"]
+
+
+def test_best_standing():
+    scores = table(Ann=(10, 0, 0), Bob=(8, 5, 0), Cat=(8, 9.5, 0), Dee=(0, 0, 0))
+    assert best_standing("Ann", scores) == {"title": "grind", "rank": 1, "tied": False, "gap": 2}
+    assert best_standing("Bob", scores) == {"title": "grind", "rank": 2, "tied": True, "gap": 2}
+    assert best_standing("Cat", scores) == {"title": "connoisseur", "rank": 1, "tied": False, "gap": 4.5}
+    assert best_standing("Dee", scores) is None
+
+
+def test_someone_without_unlocks_still_gets_a_page(league):
+    league.unlock("Ann")
+    bob = page(league, "Bob")
+    assert (bob["standing"], bob["best_day"], bob["closest"]) == (None, None, None)

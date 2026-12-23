@@ -199,10 +199,13 @@ function monthSoFar(title) {
   return `<div class="month"><p>${label} so far</p><p><b>${who}</b><b>${score}</b></p></div>`;
 }
 
-function titleCard(title) {
+function medallion(title) {
   const [color, drawing] = MEDALLIONS[title.id];
-  const medallion = `<svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="65" r="56" fill="#21110a" opacity=".22"/><circle cx="62" cy="61" r="56" fill="#f4dfb0"/><circle cx="62" cy="61" r="49" fill="${color}"/><path d="M22 41a45 45 0 0 1 80 0 60 60 0 0 0-80 0z" fill="#fff" opacity=".25"/>${drawing}</svg>`;
-  const top = `${medallion}<h2>${title.name}</h2><p>${title.about}</p>`;
+  return `<svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="65" r="56" fill="#21110a" opacity=".22"/><circle cx="62" cy="61" r="56" fill="#f4dfb0"/><circle cx="62" cy="61" r="49" fill="${color}"/><path d="M22 41a45 45 0 0 1 80 0 60 60 0 0 0-80 0z" fill="#fff" opacity=".25"/>${drawing}</svg>`;
+}
+
+function titleCard(title) {
+  const top = `${medallion(title)}<h2>${title.name}</h2><p>${title.about}</p>`;
   if (data.phase === "not started") return `<article class="title">${top}<p class="soon">Opens ${opening()}</p></article>`;
 
   const card = data.titles[title.id];
@@ -316,6 +319,7 @@ $("reveal").addEventListener("close", () => {
   queue.forEach((extra) => markSeen(extra.name));
   queue = [];
   drawSlots();
+  drawPlayer();
 });
 
 function drawBadges() {
@@ -511,6 +515,71 @@ function drawFeed() {
   $("feed").innerHTML = rowsOr([...data.alerts.map(alertRow), ...rows.map((row) => unlockRow(row.unlock, row.name))], "The first unlock of the season will show up here.");
 }
 
+const ordinal = (n) => n + (["th", "st", "nd", "rd"][n % 100 > 10 && n % 100 < 14 ? 0 : n % 10] || "th");
+const titleOf = (id) => TITLES.find((title) => title.id === id);
+const badgeOf = (id) => BADGES.find((badge) => badge.id === id);
+const monthName = (month) => inZone(Date.UTC(month.slice(0, 4), month.slice(5) - 1, 15) / 1000, { month: "short" });
+
+// Four good things about anyone, trophies or not.
+function drawHighlights(p) {
+  const { standing, best_day: day, rarest, top_games: games } = p;
+  const cards = [];
+  if (standing) {
+    const title = titleOf(standing.title);
+    const gap = `${show(standing.gap, title.id)} ${title.unit}${standing.gap === 1 ? "" : "s"}`;
+    const how = standing.tied ? "tied" : standing.rank > 1 ? `${gap} from moving up` : `${gap} ahead`;
+    cards.push(["Best standing", ordinal(standing.rank), `in ${title.name}, ${how}`]);
+  }
+  if (day) cards.push(["Best day", plural(day.unlocks, "unlock"), `in 24 hours, ${shortDay(day.time)}`]);
+  if (rarest.length) cards.push(["Rarest unlock", `${rarest[0].percent}%`, `${rarest[0].name} in ${rarest[0].game}`]);
+  if (games.length) cards.push(["Signature game", games[0].game, plural(games[0].unlocks, "unlock")]);
+  $("highlights").innerHTML = cards.map(([label, big, small]) => `<div><span>${label}</span><strong>${safe(big)}</strong><span>${safe(small)}</span></div>`).join("");
+}
+
+const trophy = (icon, name, note, faded) =>
+  `<li${faded ? ' class="faded"' : ""}>${icon}<span><b>${safe(name)}</b><small>${safe(note)}</small></span></li>`;
+
+function monthTrophies(months, name = (title) => title.name) {
+  return TITLES.filter((title) => months[title.id].length).map((title) => {
+    const won = months[title.id];
+    return trophy(medallion(title), `${name(title)}${won.length > 1 ? ` × ${won.length}` : ""}`, won.map(monthName).join(", "));
+  });
+}
+
+function drawShelf(p) {
+  const { titles, badges, past_badges: past, months } = p.trophies;
+  const titleTrophies = (ids, final) => ids.map((id) => trophy(medallion(titleOf(id)), titleOf(id).name, final ? "Champion" : "On track"));
+  // A hidden badge stays off the shelf until this visitor has seen it open.
+  const waiting = unseen().map((extra) => extra.name);
+  const found = extras().filter((extra) => !waiting.includes(extra.name) && winners(extra).includes(p.name));
+  const groups = [
+    ["Season title", titleTrophies(titles, isFinal())],
+    ["Badges", [
+      ...badges.map((b) => trophy(scalloped(badgeOf(b.id)), badgeOf(b.id).name, isFinal() ? "Winner" : `Since ${shortDay(b.since)}`)),
+      ...found.map((extra) => trophy(scalloped(extra), extra.name, "Found it")),
+    ]],
+    ["Monthly wins", monthTrophies(months)],
+    ["Used to hold", past.map((b) => trophy(scalloped(badgeOf(b.id)), badgeOf(b.id).name, `For ${plural(b.days, "day")}`, true))],
+    ...(p.earlier || []).map((old) => [
+      `${old.season}${old.preseason ? " preseason" : ""}`,
+      [
+        ...titleTrophies(old.titles, old.final),
+        ...old.badges.map((b) => trophy(scalloped(badgeOf(b.id)), badgeOf(b.id).name, old.final ? "Winner" : "Holder")),
+        ...monthTrophies(old.months, (title) => `Monthly ${title.name.slice(4)}`),
+      ],
+    ]),
+  ].filter(([, items]) => items.length);
+
+  let next = "";
+  if (![titles, badges, found, ...Object.values(months)].some((won) => won.length) && !isFinal()) {
+    const c = p.closest;
+    const prize = c && (c.kind === "badge" ? badgeOf(c.id) : titleOf(c.id));
+    const value = (v) => (c.kind === "badge" ? prize.value(v) : `${show(v, c.id)} ${prize.unit}s`);
+    next = c ? `<p class="next">Closest to winning: <b>${prize.name}</b>, with ${value(c.value)}. The leader has ${value(c.best)}.</p>` : '<p class="next">The shelf is ready. The first unlock gets things started.</p>';
+  }
+  $("shelf").innerHTML = next + groups.map(([name, items]) => `<div><h4>${safe(name)}</h4><ul>${items.join("")}</ul></div>`).join("");
+}
+
 function drawPlayer() {
   const p = data.players[shownPlayer];
   $("player-tabs").innerHTML = data.players.map((q, i) => `<button data-player="${i}" aria-pressed="${i === shownPlayer}">${dot(q)}${safe(q.name)}</button>`).join("");
@@ -520,13 +589,9 @@ function drawPlayer() {
     ? `New unlocks aren’t coming through since ${shortDay(p.last_success)}. Everything recorded before then still counts.`
     : "Steam isn’t sharing this player’s achievements yet. In Steam’s privacy settings, “Game details” needs to be Public.";
 
-  const facts = [
-    [p.unlock_count, "unlocks"],
-    [p.game_count, "games with an unlock"],
-    [p.finished_count, "games finished"],
-    [p.rarest.length ? p.rarest[0].percent + "%" : "–", p.rarest.length ? "have their rarest unlock" : "no rarest unlock yet"],
-  ];
-  $("facts").innerHTML = facts.map(([value, label]) => `<div><strong>${value}</strong><span>${label}</span></div>`).join("");
+  $("player-count").textContent = `${plural(p.unlock_count, "unlock")} in ${plural(p.game_count, "game")} this season${p.finished_count ? `, with ${plural(p.finished_count, "game")} finished` : ""}.`;
+  drawHighlights(p);
+  drawShelf(p);
   $("recent").innerHTML = rowsOr(p.recent.slice(0, 10).map((u) => unlockRow(u)), "Nothing yet this season.");
   $("rarest").innerHTML = rowsOr(p.rarest.map((u) => unlockRow(u)), "Nothing yet this season.");
   const most = p.top_games.length ? p.top_games[0].unlocks : 1;

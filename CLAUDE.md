@@ -38,6 +38,8 @@ Numbers live in `config/league.json`; voted-out games go in `config/exclusions.j
 - **Extra slots:** a season with `extra_slots` shows that many "???" slots. `src/extras.py` asks a separate private
   program what to put in them, and saves what's shown in `data/extras.json`. Never write anything about what
   hasn't been shown yet in this repo, its commit messages or its logs.
+- **Trophies on player pages:** who held each badge is worked out again for every day of the season, always under the
+  current rules, so nothing about it is saved. Past badges show once held for `past_min_days` in total.
 - Rarity is frozen once per season per achievement, for the whole group. Missing rarity
   scores 0 and is retried.
 - Ties share the title. Excluded games count for nothing.

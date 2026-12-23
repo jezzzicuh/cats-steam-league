@@ -13,7 +13,7 @@ import json
 import math
 import sys
 from collections import Counter
-from datetime import datetime
+from datetime import datetime, timedelta
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -211,6 +211,10 @@ def badge_holders(badge, results):
     return [row[1] for row in rank(results) if row[0] == 1 or badge in EVERYONE_WINS]
 
 
+def holders_of(badge_results):
+    return {badge: badge_holders(badge, results) for badge, results in badge_results.items()}
+
+
 def rarity_tier(percent, tiers):
     """Return "legendary", "epic", "rare", or None for anything more common or unknown."""
     fits = [name for name, limit in tiers.items() if percent is not None and percent <= limit]
@@ -253,6 +257,65 @@ def next_opening(league, season):
         return None
     name = min(later, key=lambda n: ranges[n][0])
     return {"season": name, "start": int(ranges[name][0])}
+
+
+# --- Player pages ----------------------------------------------------------
+
+
+def day_ends(start, now, zone):
+    """Return the last second of each day from the start of the season until now."""
+    ends = []
+    day = datetime.fromtimestamp(start, zone)
+    while True:
+        day = (day + timedelta(days=1)).replace(hour=0)
+        if day.timestamp() > now:
+            return ends
+        ends.append(int(day.timestamp()) - 1)
+
+
+def badge_record(name, badge, history):
+    """Return (when this spell of holding it began, or None, and total days held)."""
+    held = [name in holders[badge] for _, holders in history]
+    since = None
+    for (when, _), has in zip(reversed(history), reversed(held)):
+        if not has:
+            break
+        since = when
+    return since, sum(held)
+
+
+def best_standing(name, totals):
+    """Return the title where the player ranks highest, and how far off the next score is."""
+    options = []
+    for title in TITLES:
+        mine = totals[name][title]
+        others = [scores[title] for n, scores in totals.items() if n != name]
+        if not mine:
+            continue
+        above = [score for score in others if score > mine]
+        tied = mine in others
+        nearest = min(above) if above else max(others, default=0)
+        place = {
+            "title": title, "rank": len(above) + 1, "tied": tied,
+            "gap": round(abs(mine - nearest), 1),
+        }
+        # On the same rank, the bigger lead or the smaller gap is the better one to show.
+        options.append((-place["rank"], mine / nearest if nearest else math.inf, place))
+    return max(options, key=lambda option: option[:2])[2] if options else None
+
+
+def closest_prize(name, titles, badge_results):
+    """Return the title or badge the player is nearest to taking, for someone with none."""
+    prizes = [("title", t, r) for t, r in titles.items()]
+    prizes += [("badge", b, r) for b, r in badge_results.items() if b not in EVERYONE_WINS]
+    options = []
+    for kind, prize, results in prizes:
+        ranking = rank(results)
+        mine = next((value for _, n, value, _ in ranking if n == name), 0)
+        if mine:
+            best = ranking[0][2]
+            options.append((mine / best, {"kind": kind, "id": prize, "value": mine, "best": best}))
+    return max(options, key=lambda option: option[0])[1] if options else None
 
 
 # --- Putting the season together -------------------------------------------
@@ -313,24 +376,35 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
             for name, (mine, reached) in facts.items()
         }
 
-    # Badge results. Someone who opted out of a badge is left out of it completely.
-    badge_results = {badge: {} for badge in BADGES}
-    for player in players:
-        own_zone = ZoneInfo(player.get("timezone", league["timezone"]))
-        mine = facts[player["name"]][0]
-        # Progress is always today's, so take off anything unlocked after the season ended.
-        later = Counter(
-            u["app_id"] for u in unlocks if u["player"] == player["steam_id"] and u["time"] >= end
-        )
-        lifetime = {
-            int(a): {**g, "unlocked": g["unlocked"] - later[int(a)]}
-            for a, g in progress.get(player["steam_id"], {}).items()
-        }
-        for badge, measure in BADGES.items():
-            if badge not in player.get("badge_opt_outs", []):
-                result = measure(mine, lifetime, league["badges"], now, own_zone)
-                badge_results[badge][player["name"]] = result
-    holders = {badge: badge_holders(badge, results) for badge, results in badge_results.items()}
+    def badge_results_at(when):
+        """Everyone's badge results at a moment. An opted-out player is left out completely."""
+        results = {badge: {} for badge in BADGES}
+        for player in players:
+            steam_id = player["steam_id"]
+            mine = [u for u in facts[player["name"]][0] if u["time"] <= when]
+            # Progress is always today's, so take off anything unlocked since.
+            later = Counter(app_id for time, app_id in times[steam_id] if time > when)
+            lifetime = {
+                int(a): {**g, "unlocked": g["unlocked"] - later[int(a)]}
+                for a, g in progress.get(steam_id, {}).items()
+            }
+            own_zone = ZoneInfo(player.get("timezone", league["timezone"]))
+            for badge, measure in BADGES.items():
+                if badge not in player.get("badge_opt_outs", []):
+                    result = measure(mine, lifetime, league["badges"], when, own_zone)
+                    results[badge][player["name"]] = result
+        return results
+
+    times = {player["steam_id"]: [] for player in players}
+    for unlock in unlocks:
+        if unlock["player"] in times:
+            times[unlock["player"]].append((unlock["time"], unlock["app_id"]))
+    badge_results = badge_results_at(now)
+    holders = holders_of(badge_results)
+
+    # Who held each badge at the end of every day, worked out again under today's rules.
+    days = [day for day in day_ends(start, now, zone)]
+    history = [(day, holders_of(badge_results_at(day))) for day in days] + [(now, holders)]
 
     best_season = rules["connoisseur_best_season"]
     totals = scores_between(start, end, best_season)
@@ -379,6 +453,7 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
     alerts = [alert for alert in alerts if alert["tier"] == "legendary"]
     alerts.sort(key=lambda alert: alert["time"], reverse=True)
 
+    titles, awarded = title_results(totals), season_titles(totals)
     pages = []
     for player in players:
         name = player["name"]
@@ -386,6 +461,21 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
         info = state["players"].get(player["steam_id"], {})
         known = [u for u in mine if u["percent"] is not None]
         per_game = Counter(u["app_id"] for u in mine)
+        busiest = busy_day(mine, {}, {}, now, zone)
+        records = {badge: badge_record(name, badge, history) for badge in BADGES}
+        trophies = {
+            "titles": [title for title in TITLES if name in awarded[title]],
+            "badges": [{"id": b, "since": since} for b, (since, _) in records.items() if since],
+            "past_badges": [
+                {"id": b, "days": held}
+                for b, (since, held) in records.items()
+                if not since and held >= league["badges"]["past_min_days"]
+            ],
+            "months": {
+                title: [m["month"] for m in months if m["finished"] and name in m["winners"][title]]
+                for title in TITLES
+            },
+        }
         pages.append(
             {
                 "name": name,
@@ -396,6 +486,10 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
                 "unlock_count": len(mine),
                 "game_count": len(per_game),
                 "finished_count": sum(m["percent"] == 100 for m in reached),
+                "trophies": trophies,
+                "standing": best_standing(name, totals),
+                "best_day": {"unlocks": busiest[0], "time": busiest[1]} if busiest else None,
+                "closest": closest_prize(name, titles, badge_results),
                 "recent": [unlock_for_page(u) for u in reversed(mine[-20:])],
                 "rarest": [
                     unlock_for_page(u) for u in sorted(known, key=lambda u: u["percent"])[:5]
@@ -411,7 +505,6 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
             }
         )
 
-    titles, awarded = title_results(totals), season_titles(totals)
     first = {title: leaders(totals, title) for title in TITLES}
     # Offline play can reach Steam late, so results wait a few days before they are final.
     if league["locked"] or updated >= end + league["late_days"] * DAY:
@@ -488,12 +581,18 @@ def main():
     result["earlier"] = [
         {"season": s, "preseason": league["seasons"][s].get("preseason", False)} for s in earlier
     ]
-    write_json(site / "data.json", result)
     for name in earlier:
         old = build(league, players, *facts, name, progress)
         add_extras(old)
         write_json(site / f"data-{name}.json", {**old, "current": season, "earlier": []})
+        # Trophies from earlier seasons stay on the player's page.
+        for page, before in zip(result["players"], old["players"]):
+            page.setdefault("earlier", []).append({
+                "season": name, "preseason": old["preseason"], "final": old["phase"] == "final",
+                **before["trophies"],
+            })
         print(f"{name} is {old['phase']}, on its own page")
+    write_json(site / "data.json", result)
 
     print(f"{season:<18}{'Grind':>8}{'Connoisseur':>13}{'Finisher':>10}")
     for player in sorted(result["players"], key=lambda p: -p["scores"]["grind"]):
