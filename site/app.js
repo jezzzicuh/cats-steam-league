@@ -146,6 +146,18 @@ function passedOver(card, thing) {
   return `<p class="aside">${who} ${one ? "is on track for another title" : "are on track for other titles"}.</p>`;
 }
 
+// Who is ahead in the month being played. Months have their own scores, and no one-title limit.
+function monthSoFar(title) {
+  const month = data.months[data.months.length - 1];
+  if (isFinal() || !month || month.finished) return "";
+  const [year, number] = month.month.split("-");
+  const label = inZone(Date.UTC(year, number - 1, 15) / 1000, { month: "long" });
+  const names = month.winners[title.id];
+  const who = names.length > 2 ? `${names.length}-way tie` : names.length ? safe(list(names)) : "Nobody yet";
+  const score = names.length ? show(month.scores[names[0]][title.id], title.id) : "";
+  return `<div class="month"><p>${label} so far</p><p><b>${who}</b><b>${score}</b></p></div>`;
+}
+
 function titleCard(title) {
   const [color, drawing] = MEDALLIONS[title.id];
   const medallion = `<svg viewBox="0 0 124 124" aria-hidden="true"><circle cx="62" cy="65" r="56" fill="#21110a" opacity=".22"/><circle cx="62" cy="61" r="56" fill="#f4dfb0"/><circle cx="62" cy="61" r="49" fill="${color}"/><path d="M22 41a45 45 0 0 1 80 0 60 60 0 0 0-80 0z" fill="#fff" opacity=".25"/>${drawing}</svg>`;
@@ -166,7 +178,7 @@ function titleCard(title) {
       : '<p class="big">No champion</p>';
   }
   const rows = topRows(card, (value) => show(value, title.id), isFinal() ? "" : "On track");
-  return `<article class="title">${top}${champion}<p class="unit">${title.unit}s</p>${rows}${passedOver(card, "title")}${full}</article>`;
+  return `<article class="title">${top}${champion}<p class="unit">${title.unit}s</p>${rows}${passedOver(card, "title")}${monthSoFar(title)}${full}</article>`;
 }
 
 // --- Badges -----------------------------------------------------------------
