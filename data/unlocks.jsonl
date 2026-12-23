@@ -1,0 +1,868 @@
+{"player": "76561197993618444", "app_id": 686060, "achievement": "map_unlock_sewers", "time": 1771048657, "name": "The Sewers", "description": "Complete the Alley."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "house_upgrade_attic", "time": 1771048908, "name": "House upgrade 1", "description": "Send Frank 1 cat."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "upgrade_storage_1", "time": 1771049104, "name": "Storage upgrade 1", "description": "Send Butch 1 cat."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "tink_prettybow", "time": 1771054902, "name": "Tink reward 1", "description": "Send Tink a kitten."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "map_unlock_caves", "time": 1771108779, "name": "The Caves", "description": "Complete the Sewers."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "tracy_foodstorage1", "time": 1771109241, "name": "Food storage upgrade 1", "description": "Send Tracy 1 cat."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "jack_shopupgrade1", "time": 1771310450, "name": "Jack's shack upgrade 1", "description": "Send Jack 1 cat."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "organ_unlock", "time": 1771485497, "name": "Mystery man upgrade 1", "description": "Send the mystery man a dead cat."}
+{"player": "76561197993618444", "app_id": 686060, "achievement": "map_unlock_junkyard", "time": 1771827510, "name": "The Junkyard", "description": "Complete the hard path in the Alley."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "BUILD_DAM", "time": 1773982858, "name": "It's an Instinct", "description": "Build a Dam."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "SURVIVE_DROUGHT", "time": 1773984784, "name": "Smell of Water in the Morning", "description": "Survive your first drought."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "REACH_4_AVERAGE_WELLBEING", "time": 1773985646, "name": "That's... Acceptable", "description": "Reach average well-being of 4."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "BUILD_CAMPFIRE", "time": 1773986263, "name": "Crackling with Ideas", "description": "Build a Campfire."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "REACH_10_AVERAGE_WELLBEING", "time": 1774079146, "name": "That's... Okay", "description": "Reach average well-being of 10."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "PLANT_1000_TREES", "time": 1774080166, "name": "Beaver-made Thicket", "description": "Plant 1,000 trees during a single playthrough."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "FLOOD_BUILDING", "time": 1774082935, "name": "Wet Floor", "description": ""}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "SURVIVE_5_CYCLES", "time": 1774083945, "name": "Survivor", "description": "Survive 5 cycles on one map."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "DEMOLISH_AND_REBUILD", "time": 1774085441, "name": "It Happens.", "description": ""}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "SURVIVE_BADTIDE", "time": 1774085839, "name": "Not Bad!", "description": "Survive your first badtide."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "UNLOCK_IRON_TEETH", "time": 1774166342, "name": "Iron Teeth at the Ready", "description": "Unlock the Iron Teeth faction."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "CURE_CONTAMINATED_BEAVER", "time": 1774594667, "name": "We Have the Technology", "description": "Cure a contaminated beaver."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "SURVIVE_10_CYCLES", "time": 1774931368, "name": "Survival 101", "description": "Survive 10 cycles on one map."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "REACH_20_AVERAGE_WELLBEING", "time": 1774934007, "name": "That's... Nice", "description": "Reach average well-being of 20."}
+{"player": "76561197993618444", "app_id": 3784030, "achievement": "LOSE_ONE_GAME", "time": 1775107243, "name": "At least you got an achievement...", "description": "Lose a run."}
+{"player": "76561197993618444", "app_id": 3784030, "achievement": "START_MANY_SLIVER", "time": 1775108956, "name": "Silver Spoon", "description": "Start a new run with more than 10 Silver Coins in play."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "PLANT_5000_TREES", "time": 1775369496, "name": "Beaver-made Forest", "description": "Plant 5,000 trees during a single playthrough."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "REACH_POPULATION_OF_100_BEAVERS", "time": 1775422261, "name": "One Big Family", "description": "Reach a population of 100 beavers."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "SURVIVE_20_CYCLES", "time": 1775432023, "name": "Wasteland Expert", "description": "Survive 20 cycles on one map."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "BADTIDE_STREAK", "time": 1775432023, "name": "Not Again!", "description": ""}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "ACTIVATE_WONDER_FOLKTAILS", "time": 1775447518, "name": "Ninety-nine Balloons and Counting", "description": "Build and launch the wonder as Folktails."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "REACH_30_AVERAGE_WELLBEING", "time": 1775447518, "name": "That's... Good", "description": "Reach average well-being of 30."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "PLACE_DYNAMITE_AT_BOTTOM", "time": 1776232549, "name": "Rock Bottom", "description": ""}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "BUILD_BOT", "time": 1777959528, "name": "Created in Beaver’s Image", "description": "Build a bot."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "zero", "time": 1780377722, "name": "Wake and bake", "description": "Bake 1 cookie in one ascension."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "34", "time": 1780377741, "name": "Click", "description": "Have 1 cursor."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "170", "time": 1780377766, "name": "What's in a name", "description": "Give your bakery a name."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "16", "time": 1780377787, "name": "Casual baking", "description": "Bake 1 cookie per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "40", "time": 1780377787, "name": "Grandma's cookies", "description": "Have 1 grandma."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "35", "time": 1780377803, "name": "Double-click", "description": "Have 2 cursors."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "1", "time": 1780377962, "name": "Making some dough", "description": "Bake 1,000 cookies in one ascension."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "30", "time": 1780378077, "name": "Clicktastic", "description": "Make 1,000 cookies from clicking."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "43", "time": 1780378096, "name": "Bought the farm", "description": "Have 1 farm."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "17", "time": 1780378097, "name": "Hardcore baking", "description": "Bake 10 cookies per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "67", "time": 1780378187, "name": "Golden cookie", "description": "Click a golden cookie."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "18", "time": 1780379707, "name": "Steady tasty stream", "description": "Bake 100 cookies per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "49", "time": 1780379707, "name": "You know the drill", "description": "Have 1 mine."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "2", "time": 1780379752, "name": "So baked right now", "description": "Bake 100,000 cookies in one ascension."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "46", "time": 1780467439, "name": "Production chain", "description": "Have 1 factory."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "19", "time": 1780467456, "name": "Cookie monster", "description": "Bake 1,000 cookies per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "3", "time": 1780467647, "name": "Fledgling bakery", "description": "Bake 1 million cookies in one ascension."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "26", "time": 1780467826, "name": "Sacrifice", "description": "Ascend with 1 million cookies baked."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "31", "time": 1780551744, "name": "Clickathlon", "description": "Make 100,000 cookies from clicking."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "171", "time": 1780551744, "name": "Pretty penny", "description": "Have 1 bank."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "20", "time": 1780551894, "name": "Mass producer", "description": "Bake 10,000 cookies per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "72", "time": 1780551910, "name": "Builder", "description": "Own 100 buildings."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "36", "time": 1780552279, "name": "Mouse wheel", "description": "Have 50 cursors."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "74", "time": 1780553399, "name": "Enhancer", "description": "Purchase 20 upgrades."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "4", "time": 1780975344, "name": "Affluent bakery", "description": "Bake 100 million cookies in one ascension."}
+{"player": "76561197993618444", "app_id": 1091500, "achievement": "Denied", "time": 1781246865, "name": "Right Back At Ya", "description": "Kill or incapacitate an enemy who threw a grenade at you."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "176", "time": 1781248814, "name": "Your time to shrine", "description": "Have 1 temple."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "41", "time": 1781248961, "name": "Sloppy kisses", "description": "Have 50 grandmas."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "32", "time": 1781588537, "name": "Clickolympics", "description": "Make 10 million cookies from clicking."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "68", "time": 1781589392, "name": "Lucky cookie", "description": "Click 7 golden cookies."}
+{"player": "76561197993618444", "app_id": 1044720, "achievement": "ACH017", "time": 1782277858, "name": "The First Winter", "description": "Survive the first winter without losing a villager."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "5", "time": 1782547072, "name": "World-famous bakery", "description": "Bake 1 billion cookies in one ascension."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "44", "time": 1782547120, "name": "Reap what you sow", "description": "Have 50 farms."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "37", "time": 1782547788, "name": "Of Mice and Men", "description": "Have 100 cursors."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "50", "time": 1782547813, "name": "Excavation site", "description": "Have 50 mines."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "52", "time": 1782597912, "name": "Expedition", "description": "Have 1 shipment."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "181", "time": 1782597912, "name": "Bewitched", "description": "Have 1 wizard tower."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "21", "time": 1782597964, "name": "Cookie vortex", "description": "Bake 1 million cookies per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "33", "time": 1782600322, "name": "Clickorama", "description": "Make 1 billion cookies from clicking."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "75", "time": 1782601847, "name": "Augmenter", "description": "Purchase 50 upgrades."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "42", "time": 1782605294, "name": "Retirement home", "description": "Have 100 grandmas."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "47", "time": 1782605439, "name": "Industrial revolution", "description": "Have 50 factories."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "45", "time": 1782606614, "name": "Farm ill", "description": "Have 100 farms."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "73", "time": 1782607097, "name": "Architect", "description": "Own 500 buildings."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "6", "time": 1782607672, "name": "Cosmic bakery", "description": "Bake 100 billion cookies in one ascension."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "22", "time": 1782608570, "name": "Cookie pulsar", "description": "Bake 10 million cookies per second."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "172", "time": 1782610258, "name": "Fit the bill", "description": "Have 50 banks."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "51", "time": 1782627118, "name": "Hollow the planet", "description": "Have 100 mines."}
+{"player": "76561197993618444", "app_id": 1454400, "achievement": "69", "time": 1782627118, "name": "A stroke of luck", "description": "Click 27 golden cookies."}
+{"player": "76561197993618444", "app_id": 4080030, "achievement": "Hydrogen Line", "time": 1782879052, "name": "Hydrogen Line", "description": "Clear the first transmission"}
+{"player": "76561197993618444", "app_id": 4080030, "achievement": "Hello World!", "time": 1782879443, "name": "Hello World!", "description": "Complete the first transmission group"}
+{"player": "76561197993618444", "app_id": 4080030, "achievement": "Week 1", "time": 1782879589, "name": "Week 1", "description": "Complete the first week"}
+{"player": "76561197993618444", "app_id": 4080030, "achievement": "Baby's First Words", "time": 1782880107, "name": "Baby's First Words", "description": "Add your first term to the dictionary"}
+{"player": "76561197993618444", "app_id": 4080030, "achievement": "Octet", "time": 1782886851, "name": "Octet", "description": "Add 8 terms to the dictionary"}
+{"player": "76561197993618444", "app_id": 1044720, "achievement": "ACH013", "time": 1783925071, "name": "Town", "description": "Reach 100 population in a single settlement."}
+{"player": "76561197993618444", "app_id": 1044720, "achievement": "ACH006", "time": 1783925794, "name": "Neighborhood", "description": "Construct 25 Shelters in a single settlement."}
+{"player": "76561197993618444", "app_id": 3641000, "achievement": "seance", "time": 1786173796, "name": "Seance", "description": "Viewed your first scene"}
+{"player": "76561197993618444", "app_id": 3641000, "achievement": "persistence", "time": 1786251238, "name": "Persistence", "description": "Tried the same incorrect code twice"}
+{"player": "76561197993618444", "app_id": 3641000, "achievement": "supervisor", "time": 1786326440, "name": "Machine Supervisor", "description": "Restored the power when something went wrong"}
+{"player": "76561197993618444", "app_id": 1368140, "achievement": "ACH_PROG_SHIP_01", "time": 1786426886, "name": "Apprentice Shipwright", "description": "Build your first ship."}
+{"player": "76561197993618444", "app_id": 2754380, "achievement": "LOCKED_NOTABLES", "time": 1786592732, "name": "You Deserve a Gold Star", "description": "Locked in everyone on the Notable Roottrees list"}
+{"player": "76561197993618444", "app_id": 2754380, "achievement": "5PIECES", "time": 1786676007, "name": "Establishing Roots", "description": "Locked in the 5Pieces"}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "PLUG_ALL_BADWATER_SOURCES", "time": 1787294533, "name": "No More Leaks", "description": "Cap all badwater sources on the map using the dedicated buildings."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "PLUG_ANY_BADWATER_SOURCE", "time": 1787294533, "name": "Fixed a Leak", "description": "Cover a badwater source on the map using one of the dedicated buildings."}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "EXPLODE_UNIT_WITH_DYNAMITE", "time": 1790137653, "name": "Oops!", "description": ""}
+{"player": "76561197993618444", "app_id": 1062090, "achievement": "ACTIVATE_WONDER_IRONTEETH", "time": 1791013884, "name": "So Long, and Thanks for the Coffee!", "description": "Build and launch the wonder as Iron Teeth."}
+{"player": "76561197993618444", "app_id": 3917700, "achievement": "CompleteTutorial", "time": 1794896735, "name": "Baby Steps", "description": "Complete the tutorial"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "first_evo", "time": 1794897279, "name": "Evolution", "description": "Create your first evolution"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "first_fusion", "time": 1794898765, "name": "Fusion", "description": "Fuse two balls for the first time"}
+{"player": "76561197993618444", "app_id": 1091500, "achievement": "TheLovers", "time": 1795245605, "name": "The Lovers", "description": ""}
+{"player": "76561197993618444", "app_id": 1562430, "achievement": "INTRODUCTIONS", "time": 1795289447, "name": "Introductions", "description": "Complete the introduction quest."}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "complete_graveyards", "time": 1795311164, "name": "BONExYARD", "description": "Complete the BONExYARD"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "construct_trophy", "time": 1795318198, "name": "Trophy", "description": "Construct a trophy"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "complete_snowy", "time": 1795338339, "name": "SNOWYxSHORES", "description": ""}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "fuse_evolved_balls", "time": 1795593374, "name": "Fusion Evolution", "description": "Fuse two evolved balls"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "complete_desert", "time": 1795593896, "name": "LIMINALxDESERT", "description": ""}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "5000_gold", "time": 1795593934, "name": "Riches", "description": "Collect 5000 gold in total"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "stat_building_full_upgrade", "time": 1795680186, "name": "Structural Power", "description": "Reach +5 bonus in any attribute from a building"}
+{"player": "76561197993618444", "app_id": 1091500, "achievement": "Cyberjunkie", "time": 1795850821, "name": "Full Body Conversion", "description": "Install at least one implant in each system and body part."}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "complete_shroom", "time": 1795857306, "name": "FUNGALxFOREST", "description": ""}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "1000_wheat", "time": 1796975369, "name": "Wheat Farmer", "description": "Collect 1000 wheat in total"}
+{"player": "76561197993618444", "app_id": 1005300, "achievement": "RIDICTIONARY_WON_ALL_THREE_ROUNDS", "time": 1797213592, "name": "Dictionarium: I Wrote the Book", "description": "Win all three rounds in a 3-5 player game"}
+{"player": "76561197993618444", "app_id": 1005300, "achievement": "TMP2_GET_A_QUIPLASH", "time": 1797214855, "name": "Trivia Murder Party 2: Quiplash!", "description": "Get all the votes in an old favorite"}
+{"player": "76561197993618444", "app_id": 2062430, "achievement": "complete_savanna", "time": 1797232082, "name": "GORYxGRASSLANDS", "description": ""}
+{"player": "76561198014586669", "app_id": 1004640, "achievement": "1016", "time": 1767299121, "name": "A New Path", "description": "Change the job of a party member."}
+{"player": "76561198014586669", "app_id": 1004640, "achievement": "1017", "time": 1767300516, "name": "Foundational Learning", "description": "Learn an ability with a party member."}
+{"player": "76561198014586669", "app_id": 1004640, "achievement": "1041", "time": 1767301801, "name": "Finders Keepers", "description": "Obtain a buried item during battle."}
+{"player": "76561198014586669", "app_id": 1004640, "achievement": "1021", "time": 1767302494, "name": "Fighting Back", "description": "Knock an enemy away with \"Counter Tackle.\""}
+{"player": "76561198014586669", "app_id": 1004640, "achievement": "1027", "time": 1767302736, "name": "As Anticipated", "description": "Inflict damage on an enemy with a Black Magick ability targeted on a tile. Do this five times."}
+{"player": "76561198014586669", "app_id": 1004640, "achievement": "1022", "time": 1767303566, "name": "Emergency Treatment", "description": "Remove an ally's status ailment or restore their HP five times using \"Throw Items.\""}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "map_unlock_sewers", "time": 1772261784, "name": "The Sewers", "description": "Complete the Alley."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "house_upgrade_attic", "time": 1772296181, "name": "House upgrade 1", "description": "Send Frank 1 cat."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "upgrade_storage_1", "time": 1772296361, "name": "Storage upgrade 1", "description": "Send Butch 1 cat."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "map_unlock_caves", "time": 1772382543, "name": "The Caves", "description": "Complete the Sewers."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "tracy_foodstorage1", "time": 1772944164, "name": "Food storage upgrade 1", "description": "Send Tracy 1 cat."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "map_unlock_junkyard", "time": 1772945932, "name": "The Junkyard", "description": "Complete the hard path in the Alley."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "class_unlock_fighter_ability", "time": 1773010668, "name": "Paw Breaker", "description": "Complete the Caves with the Fighter."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "class_unlock_medic_ability", "time": 1773010668, "name": "Ethereal", "description": "Complete the Caves with the Cleric."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "class_unlock_thief_ability", "time": 1773010668, "name": "Nail Flurry", "description": "Complete the Caves with the Thief."}
+{"player": "76561198014586669", "app_id": 686060, "achievement": "class_unlock_tank_ability", "time": 1773010668, "name": "Suplex", "description": "Complete the Caves with the Tank."}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_40", "time": 1773285391, "name": "Made it somehow", "description": "Acquire a blaster, a starship, and a speeder"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_33", "time": 1773285526, "name": "Like a bantha", "description": "Perform a perfect landing with the speeder"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_19", "time": 1773377752, "name": "Stay on target", "description": "Complete your first Intel chain"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_38", "time": 1773590833, "name": "Now you see me, now you don't", "description": "Disable an alarm using a security terminal while the alarm is active"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_39", "time": 1773602036, "name": "Get rhythm", "description": "Pick 20 locks with the data spike"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_7", "time": 1773640208, "name": "Good listener", "description": "Listen to the longest sob story in the galaxy"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_13", "time": 1773721498, "name": "Cut-throat politics", "description": "Reach maximum reputation with the Pyke Syndicate"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_10", "time": 1773721649, "name": "Give me the good stuff", "description": "Buy an item from a merchant's VIP stock"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_36", "time": 1773723575, "name": "Into the main frame", "description": "Slice 10 advanced terminals"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_41", "time": 1773891384, "name": "Tip the scales", "description": "Complete all main quests on Toshara"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_37", "time": 1774063925, "name": "Slice like you", "description": "Slice 20 terminals"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_50", "time": 1774134579, "name": "All in", "description": "Find the Morenia"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_14", "time": 1774153078, "name": "Cloak and dagger", "description": "Reach maximum reputation with Crimson Dawn"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_42", "time": 1774153223, "name": "One job at a time", "description": "Complete all main quests on Kijimi"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_16", "time": 1774153697, "name": "The Queen's word is law", "description": "Reach maximum reputation with the Ashiga Clan"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_32", "time": 1774154325, "name": "Into darkness", "description": "Destroy 10 enemy ships inside the Kijimi nebula"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_4", "time": 1774200006, "name": "No match for a good blaster", "description": "Fully upgrade a blaster module configuration"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_15", "time": 1774200606, "name": "What you see is what you get", "description": "Reach maximum reputation with the Hutt Cartel"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_21", "time": 1775314546, "name": "Against all odds", "description": "Win your first fixed fathier race"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_45", "time": 1775430437, "name": "Spiked", "description": "Liberate the original Super Viper Droid"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_51", "time": 1776054294, "name": "All out", "description": "Escape the Morenia"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_52", "time": 1776056263, "name": "Take your own advice", "description": "Save Aksali Noll"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_53", "time": 1776058856, "name": "A moon in your hand", "description": "Retrieve the map to Okala V"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_6", "time": 1776555959, "name": "Galactic gourmet", "description": "Sample all galactic street food"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_43", "time": 1776918131, "name": "Making friends", "description": "Escape from Jabba's palace"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_9", "time": 1777077417, "name": "Adventure and excitement", "description": "Discover all planet areas"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_44", "time": 1777077816, "name": "Rare friends", "description": "Complete all main quests on Tatooine"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_18", "time": 1777242540, "name": "It's mine now", "description": "Acquire the scoundrel gear set"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_31", "time": 1777247686, "name": "Never tell me the odds", "description": "Defeat an enemy ship without dealing the finishing blow with lasers or missiles"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_46", "time": 1777265979, "name": "Best of the best", "description": "Complete all main quests on Akiva"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_8", "time": 1777347121, "name": "Experience outranks everything", "description": "Complete all Expert quests"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_47", "time": 1777349868, "name": "The Director", "description": "Learn Sliro's secret"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_48", "time": 1777433014, "name": "Eye on the score", "description": "Complete all main quests in Canto Bight"}
+{"player": "76561198014586669", "app_id": 2842040, "achievement": "Outlaws_Ach_49", "time": 1777436038, "name": "Calling in some favors", "description": "Destroy the Revelator"}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "DEMOLISH_AND_REBUILD", "time": 1784413349, "name": "It Happens.", "description": ""}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_4_AVERAGE_WELLBEING", "time": 1784414011, "name": "That's... Acceptable", "description": "Reach average well-being of 4."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "BUILD_CAMPFIRE", "time": 1784414437, "name": "Crackling with Ideas", "description": "Build a Campfire."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_10_AVERAGE_WELLBEING", "time": 1784929327, "name": "That's... Okay", "description": "Reach average well-being of 10."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "SURVIVE_DROUGHT", "time": 1784929866, "name": "Smell of Water in the Morning", "description": "Survive your first drought."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "BUILD_DAM", "time": 1784931340, "name": "It's an Instinct", "description": "Build a Dam."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "PLANT_1000_TREES", "time": 1784933545, "name": "Beaver-made Thicket", "description": "Plant 1,000 trees during a single playthrough."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "UNLOCK_IRON_TEETH", "time": 1784935360, "name": "Iron Teeth at the Ready", "description": "Unlock the Iron Teeth faction."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "SURVIVE_5_CYCLES", "time": 1784952528, "name": "Survivor", "description": "Survive 5 cycles on one map."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_20_AVERAGE_WELLBEING", "time": 1784953199, "name": "That's... Nice", "description": "Reach average well-being of 20."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_30_AVERAGE_WELLBEING", "time": 1784953578, "name": "That's... Good", "description": "Reach average well-being of 30."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "SURVIVE_BADTIDE", "time": 1784954246, "name": "Not Bad!", "description": "Survive your first badtide."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_POPULATION_OF_100_BEAVERS", "time": 1784954922, "name": "One Big Family", "description": "Reach a population of 100 beavers."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "CURE_CONTAMINATED_BEAVER", "time": 1784955668, "name": "We Have the Technology", "description": "Cure a contaminated beaver."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_40_AVERAGE_WELLBEING", "time": 1784955725, "name": "That's... Awesome", "description": "Reach average well-being of 40."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "PLANT_5000_TREES", "time": 1784959298, "name": "Beaver-made Forest", "description": "Plant 5,000 trees during a single playthrough."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "SURVIVE_10_CYCLES", "time": 1785028283, "name": "Survival 101", "description": "Survive 10 cycles on one map."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "BUILD_WONDER_BEFORE_CYCLE", "time": 1785034094, "name": "Rush B-eaver!", "description": "Build a wonder before cycle 15 ends."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_50_AVERAGE_WELLBEING", "time": 1785034094, "name": "That's... Amazing", "description": "Reach average well-being of 50."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "ACTIVATE_WONDER_FOLKTAILS", "time": 1785035205, "name": "Ninety-nine Balloons and Counting", "description": "Build and launch the wonder as Folktails."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "REACH_60_AVERAGE_WELLBEING", "time": 1785035205, "name": "That's... Incredible", "description": "Reach average well-being of 60."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "FLOOD_BUILDING", "time": 1785085424, "name": "Wet Floor", "description": ""}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "BEAVER_STUNG_BY_BEE", "time": 1785116129, "name": "Not the Bees!", "description": ""}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "BADTIDE_STREAK", "time": 1785116997, "name": "Not Again!", "description": ""}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "PLUG_ANY_BADWATER_SOURCE", "time": 1785215595, "name": "Fixed a Leak", "description": "Cover a badwater source on the map using one of the dedicated buildings."}
+{"player": "76561198014586669", "app_id": 1062090, "achievement": "PLUG_ALL_BADWATER_SOURCES", "time": 1785215918, "name": "No More Leaks", "description": "Cap all badwater sources on the map using the dedicated buildings."}
+{"player": "76561198014586669", "app_id": 949230, "achievement": "ACH_THEDEEPEND", "time": 1785821356, "name": "The Deep End", "description": "Have a total loan of at least 200,000 in a single city."}
+{"player": "76561198014586669", "app_id": 1649950, "achievement": "EARLY_BIRD", "time": 1786826675, "name": "Early Bird", "description": "Print before 8AM on Sundays at least 12 times"}
+{"player": "76561198014586669", "app_id": 1649950, "achievement": "RECKLESS", "time": 1786911633, "name": "Reckless", "description": "Trigger at least 10 Risks"}
+{"player": "76561198014586669", "app_id": 1649950, "achievement": "MAKING_ENEMIES", "time": 1786911962, "name": "Making Enemies", "description": "Become Hated by any faction"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.InAGalaxyFarFarAway", "time": 1787891460, "name": "In a galaxy far, far away....", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.YourFocusDeterminesYourReality", "time": 1787893359, "name": "Your Focus Determines Your Reality", "description": "Applied a Focus Point"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.SignHere", "time": 1788015269, "name": "Sign Here", "description": "Recruited an Operator"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.ScumAndVillainy", "time": 1788128661, "name": "Scum And Villainy", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.ToTheVictorTheSpoils", "time": 1788128890, "name": "To the Victor Go the Spoils", "description": "Unlocked a Zone Reward"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.CustomizationDressCode", "time": 1788129129, "name": "Dress Code", "description": "Customized a member of Zero Company"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.WhereCreditIsDue", "time": 1788129424, "name": "Where Credit Is Due", "description": "Made a purchase at The Black Market"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.WatchThatFirstStep", "time": 1788132354, "name": "Watch That First Step", "description": "Knocked an enemy out of the combat space"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.TheHighGround", "time": 1788151225, "name": "The High Ground", "description": "Defeated 10 enemies from a higher elevation"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.FathomRevealed", "time": 1788153468, "name": "Fathom Revealed", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.OneLessClanker", "time": 1788237738, "name": "One Less Clanker", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.SkyHigh", "time": 1788327175, "name": "Sky High", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.SeeYourOwnDemise", "time": 1788496209, "name": "See Your Own Demise", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.AWayToPassTheTime", "time": 1788497436, "name": "A Way to Pass the Time", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.OldFriends", "time": 1788559357, "name": "Old Friends", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.WarHorses", "time": 1788568321, "name": "Mate and Marrow", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.Forceful", "time": 1788621590, "name": "Forceful", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.MordantReclaimed", "time": 1788645062, "name": "Luunata Reclaimed", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.TheFighter", "time": 1788646242, "name": "The Prizefighter", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.SignatureFlair", "time": 1788653209, "name": "Signature Flair", "description": "Customized a Weapon"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.ANewOrder", "time": 1788726350, "name": "A New Order", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.TheBaroness", "time": 1788730655, "name": "The Baroness", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.JungleWarfare", "time": 1788746925, "name": "Jungle Warfare", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.ClassAndDistinction", "time": 1788759799, "name": "Class and Distinction", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.DoOrDoNot", "time": 1788761580, "name": "Do or Do Not", "description": "Missed a 90% or greater chance to hit shot!"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.WithFriendsLikeThese", "time": 1788763311, "name": "With Friends Like These", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.TheTrooper", "time": 1788794040, "name": "The Trooper", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.TheCommando", "time": 1788794040, "name": "The Umbaran", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.TheExile", "time": 1788795754, "name": "The Mandalorian", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.ThePadawan", "time": 1788795976, "name": "The Padawan", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.LostCauses", "time": 1788910226, "name": "Lost Causes", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.FullyGeared", "time": 1788910645, "name": "Fully Geared", "description": "Equipped 4 Weapon Mods to a Weapon"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.AnEndOfTheInfinite", "time": 1788926301, "name": "An End of the Infinite", "description": ""}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.CompleteSergeant", "time": 1788927152, "name": "Hired Gun", "description": "Beat the game on Story or higher"}
+{"player": "76561198014586669", "app_id": 2075800, "achievement": "br.Online.Achievement.CompleteLieutenant", "time": 1788927152, "name": "Veteran", "description": "Beat the game on Normal or higher"}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement23", "time": 1795313147, "name": "Risk, No Reward", "description": "Blow up by overheating your Ramjet."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement10", "time": 1795313270, "name": "Impeding!", "description": ""}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement26", "time": 1795313536, "name": "That's Got to Hurt!", "description": "Wreck out of an event."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement22", "time": 1795325268, "name": "Risk, Reward", "description": "Place 1st in an event against other racers without crashing."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement17", "time": 1795364224, "name": "Inspired by Animals", "description": ""}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement15", "time": 1795365706, "name": "Let's Build a Real Racer", "description": "Customize a vehicle."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement30", "time": 1795365770, "name": "Getting Started", "description": "Select a Racer Style."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement37", "time": 1795386952, "name": "Racing Glory", "description": "Complete a Scenario."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement25", "time": 1795387925, "name": "Start Your Engines!", "description": "Successfully complete 4 Pre-Race Checks."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement08", "time": 1795390195, "name": "Punch it, Shade!", "description": "Use Ramjet for 60 s continuously."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement06", "time": 1795390229, "name": "Hibi's Speedies", "description": "Exceed 650 km/h in any Speeder."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement07", "time": 1795664032, "name": "The Real Soul of Racing", "description": "Increase 2 Upgrades to maximum level within a single tour."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement21", "time": 1795664268, "name": "Clean Sweep", "description": "Place 1st, 2nd, or 3rd in all events within a single Campaign tour."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement11", "time": 1795664324, "name": "Qualified!", "description": ""}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement42", "time": 1795665048, "name": "Gathii vs. Bool", "description": "Win a Sidebet against Kestar Bool."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement43", "time": 1795665732, "name": "Star Racer", "description": "Have a Backer rate you as Excellent."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement27", "time": 1795666341, "name": "Now This is Podracing!", "description": ""}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement41", "time": 1796170815, "name": "Beginner's Luck", "description": "Win a Sidebet against your current Rival."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement35", "time": 1796172084, "name": "First Time, Big Time", "description": "Win your first Rivalry Head-to-Head."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement19", "time": 1796172464, "name": "I'll Take That Bet", "description": "Win 10 Sidebets."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement39", "time": 1796172543, "name": "Treasures, Treasures!", "description": "Buy every available Part at the Scrap Dealer within a single visit."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement50", "time": 1796173051, "name": "Record-Setting Pit Droid Team", "description": "Upgrade an Ability to its maximum level."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement12", "time": 1796182830, "name": "Disqualified!", "description": ""}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement16", "time": 1796183151, "name": "A Few Good Folks", "description": "Equip 3 Favors simultaneously."}
+{"player": "76561198014586669", "app_id": 4078430, "achievement": "Achievement33", "time": 1796183507, "name": "One Hell of a Thrill", "description": "With the Redliner Racer Style, stay above 550 km/h for 5 s within a Standard or Eliminator race."}
+{"player": "76561197961483643", "app_id": 3405340, "achievement": "a_challenges1", "time": 1767513520, "name": "Challenges1", "description": "Complete 5 Challenges"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "WIN_ACT3", "time": 1767515918, "name": "Conquered Greens", "description": "Win act 3"}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a7", "time": 1767591794, "name": "For the Path", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a33", "time": 1767598671, "name": "Skywalker", "description": "Keep your feet off the ground and walls for 60 seconds"}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a8", "time": 1767600374, "name": "Out of Bedlam", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a31", "time": 1767602906, "name": "Cleaning Up", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a9", "time": 1768724466, "name": "Tanalorr Bound", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a10", "time": 1768724466, "name": "Tragedy", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a11", "time": 1768724466, "name": "At the Precipice", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a45", "time": 1768724466, "name": "Kitted Out", "description": "Customize BD-1, the blaster, and Cal's lightsaber with new parts"}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a14", "time": 1768725272, "name": "Han Slowlo", "description": "Defeat 50 enemies under the effect of Slow"}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a12", "time": 1768725476, "name": "Into the Abyss", "description": ""}
+{"player": "76561197961483643", "app_id": 1774580, "achievement": "Achievement_GOSCC_a13", "time": 1768728487, "name": "A Place You Could Call Home", "description": ""}
+{"player": "76561197961483643", "app_id": 227300, "achievement": "aca_first", "time": 1769903006, "name": "Get the Ball Rollin'", "description": "Complete the first scenario of the first chapter in Truck Driving Basics (Driving Academy)"}
+{"player": "76561197961483643", "app_id": 227300, "achievement": "use_gas_station", "time": 1769906715, "name": "Diesel, No Petrol!", "description": "Use a filling station"}
+{"player": "76561197961483643", "app_id": 227300, "achievement": "use_rest_stop", "time": 1769907472, "name": "Zzzzz", "description": "Use a rest stop"}
+{"player": "76561197961483643", "app_id": 227300, "achievement": "use_boat", "time": 1769907556, "name": "Sardine", "description": "Utilize a boat"}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_7", "time": 1783668438, "name": "Newbie Pal Tamer", "description": "Caught 10 kinds of Pals"}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_17", "time": 1783671738, "name": "Inhuman Act", "description": "Caught a Human"}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_8", "time": 1783673592, "name": "Intermediate Pal Tamer", "description": "Caught 20 kinds of Pals"}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_1", "time": 1783674841, "name": "Hillside Sovereign", "description": ""}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_40", "time": 1783822322, "name": "Freshman Surveyor", "description": "Found 10 new areas"}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_2", "time": 1783822556, "name": "Forest Sovereign", "description": ""}
+{"player": "76561197961483643", "app_id": 1623730, "achievement": "Pal_Achievement_11", "time": 1783837951, "name": "Twilight Siren", "description": ""}
+{"player": "76561197961483643", "app_id": 892970, "achievement": "Arrived", "time": 1789189607, "name": "I Have Arrived!", "description": ""}
+{"player": "76561197961483643", "app_id": 892970, "achievement": "FirstDeath", "time": 1789190430, "name": "The First of Many", "description": ""}
+{"player": "76561197961483643", "app_id": 892970, "achievement": "DeathByTree", "time": 1789196296, "name": "Accidents Happen", "description": ""}
+{"player": "76561197961483643", "app_id": 892970, "achievement": "BuildHouse", "time": 1789283405, "name": "The Homesteader", "description": "Build a house."}
+{"player": "76561197961483643", "app_id": 892970, "achievement": "Boss6Queen", "time": 1790408365, "name": "The Seeker Queen", "description": ""}
+{"player": "76561197961483643", "app_id": 892970, "achievement": "MultiplayerBoss", "time": 1790408365, "name": "Stronger Together", "description": "Kill a boss together with a friend."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_24ddabef-6f56-4e60-b012-41b63402497c", "time": 1792127717, "name": "Thus it begins", "description": "Craft a simple item."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_bd0c0828-7d59-4d74-b274-66d5c9bde3a8", "time": 1792128425, "name": "Doing something right", "description": "Reach level 2."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_17ce5b30-b3de-4320-9b31-97b6f11b9c7c", "time": 1792128628, "name": "Erudite", "description": "Unlocked the first skill."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_4953e443-f1cc-46f7-9b83-99aa61b3843d", "time": 1792131031, "name": "Leave a mark", "description": "Mine terrain for the first time."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_ad0f5f62-d12c-4f22-99bd-6500fc1dea64", "time": 1792131221, "name": "Shortcut", "description": "Craft or obtain a grappling hook."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_bd29a8fc-25de-4d8a-8522-fe1e94cf38a4", "time": 1792131237, "name": "Freefall", "description": "Craft or obtain a glider."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_3bf8c19a-da15-4e56-9c37-9360c31c2333", "time": 1792131636, "name": "Thundering success", "description": "Defeat the guardian of the first elixir well."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_f471903a-7c5f-4850-9272-cced5be79cec", "time": 1792131670, "name": "Well done!", "description": "Cleared the first elixir well."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_3c075214-f87e-48b8-b72a-c7833d57118e", "time": 1792132522, "name": "A place to call home", "description": "Create a flame altar."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_1f8281f9-d0ae-41c6-89bd-90ed9e1e7062", "time": 1792133331, "name": "Mole of the Springlands", "description": "Mine every valuable material in the Springlands."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_0247d74e-954f-4144-ba90-dba9c71f5831", "time": 1792134251, "name": "Springlands stargazer", "description": "Reached an ancient spire in the Springlands."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_1137a2ea-3f08-47db-8c57-e10b8d2be838", "time": 1792212764, "name": "On the way", "description": "Reach level 5."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_3f7c1fe5-526e-4913-9105-401b04a03fac", "time": 1792224460, "name": "Springlands secret keeper", "description": "Read all obelisks in the Springlands."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_bd2895f6-3849-48c0-a4bf-2e390e834e76", "time": 1792386605, "name": "Things come together", "description": "Reach level 10."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_c7e093f3-e8a6-4cb3-bcaa-459f42c8b783", "time": 1792387983, "name": "Mole of the Revelwoods", "description": "Mine every valuable material in the Revelwoods."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_85f72f0e-b544-4715-9f2b-3ba42ca7feb3", "time": 1792396569, "name": "Dethroned", "description": "Defeat the shroud wyvern."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_b9c50cda-271c-4a4f-a423-c7667452503f", "time": 1792563999, "name": "Winged Victory", "description": "Obtain a ghost glider."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_32913a06-f9d7-452d-99b3-b8e4f0b84438", "time": 1792730707, "name": "Springland weeding", "description": "Clear the Springlands of all shroud roots."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_670f5c41-0834-401c-8d3f-ef8f80b9d93d", "time": 1792731407, "name": "Getting a feel for it", "description": "Reach level 15."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_db3a3375-c3de-4f3e-a4cc-3fcbad903b6a", "time": 1792734968, "name": "Mole of the Nomad Highlands", "description": "Mine every valuable material in the Nomad Highlands."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_3b0bdd62-d91d-495c-9038-bed06f2977a7", "time": 1792818605, "name": "Mole of the Kindlewastes", "description": "Mine every valuable material in the Kindlewastes."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_e915dda6-87f6-42c6-8fde-b61b66215fb6", "time": 1792872395, "name": "How far we have come", "description": "Reach level 20."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_00868842-0b5c-4fa5-a0d3-7734afee2bd9", "time": 1792952683, "name": "Mole of the Cinder's Cradle", "description": "Mine every valuable material in the Cinder's Cradle."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_36add8fa-6f4b-4fc4-9b32-a442600f75c2", "time": 1792958105, "name": "Impressive journey", "description": "Reach level 25."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_f7e79f95-4502-4307-a52e-403f8c514055", "time": 1792958105, "name": "Cinder's Cradle secret keeper", "description": "Read all obelisks in the Cinder's Cradle."}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_b2b2cc0e-bbba-415c-8080-ff0cae4c606b", "time": 1792964301, "name": "A new North Star", "description": ""}
+{"player": "76561197961483643", "app_id": 1203620, "achievement": "ACHI_bd170aab-ac5e-445d-ace9-0c7e0bdcd4b6", "time": 1793076811, "name": "Mole of the Veilwater Basin", "description": "Mine every valuable material in the Veilwater Basin."}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_TURBO_CRUTCH", "time": 1793478974, "name": "Turbo Crutch", "description": "Have 3 players injured on the ice at the same time"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "SCORING_SQUAD", "time": 1793479093, "name": "Balanced Offense", "description": "Every player score 1 goal"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_BLOOD_BONUS", "time": 1793487020, "name": "Pain Points", "description": "Score 5 goals with injured skaters in the same run"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_FROZEN_PEAS", "time": 1793487912, "name": "Frozen Peas", "description": "Have a single skater receive 3 injuries in the same run"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_STUMPLE", "time": 1793488010, "name": "Stu Stumple", "description": ""}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_FART_OVR", "time": 1793488256, "name": "Special Undies", "description": "Hear 20 farts in a single game"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_EXTRA_GRAVY", "time": 1793488802, "name": "Extra Gravy", "description": "Have the same skater get 15 assists in a single run"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_GOLDEN_RESILIENCE", "time": 1793488937, "name": "Royal Treatment", "description": "Get injured 5 times while wearing the Golden Helmet"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_SWEET_SPOT", "time": 1793488979, "name": "Sweet Spot", "description": "Score 25 one-timer goals"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_D20", "time": 1793489098, "name": "D20", "description": "Trigger critical shots 8 times in the same game"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_ELIMINATOR", "time": 1793489309, "name": "Dominator Squad", "description": ""}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_EXPLODING_PUCK", "time": 1793490901, "name": "Exploding Puck", "description": "Knock down 10 skaters with a shot"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_SEEING_RED", "time": 1793514510, "name": "Deviled Egg", "description": "Injure an opponent while enraged"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_MUSHARONI", "time": 1793514847, "name": "Mush-a-roni", "description": "Have a skater with 100 shot power and 100 speed"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_NORMAN_NORM", "time": 1793516165, "name": "Norman Norm", "description": "Have a skater with all attributes at 90 or above"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_TRIO", "time": 1793516204, "name": "Trio Squad", "description": ""}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_PROBE", "time": 1793570072, "name": "Prod", "description": "Injure 10 skaters"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_FOILED", "time": 1793570673, "name": "Foiled", "description": "Injure your opponent 5 times in the same game"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_FART_KNOCKOUT", "time": 1793577271, "name": "Fartillery", "description": "Fart while knocked down"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_JUAN_PEPITO", "time": 1793578514, "name": "Ryan Pepito", "description": "Injure 30 opponents"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_SENSITIVE_SKIN", "time": 1793579147, "name": "Sensitive Skin", "description": "Become enraged 30 times in one game"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_MARK_BENCH", "time": 1793579535, "name": "Mark Bench", "description": ""}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_SPEEDY", "time": 1793579535, "name": "Speedy Squad", "description": ""}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_FAKE_PUCK", "time": 1793601761, "name": "Totally Normal Puck", "description": "Win 1 brawl"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_PRINCE_TRISTAN_ARTHUR", "time": 1793687671, "name": "Prince Tristan Arthur XIV", "description": "Knock out Prince Tristan Arthur XIV 25 times"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_ZINEDINE_ZIDANEJAD", "time": 1793688140, "name": "Zinedine Zidanejad", "description": "Score 5 goals with a curve-ball shot"}
+{"player": "76561197961483643", "app_id": 1566200, "achievement": "UNLOCK_V2_GRANDMAS_BROTH", "time": 1793688553, "name": "Grandma's Broth", "description": "Heal 25 injuries"}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "BENCHED", "time": 1768436016, "name": "Benched", "description": "Craft your first work bench."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "MARATHON_MEDALIST", "time": 1768456820, "name": "Marathon Medalist", "description": "Travel a total of 26.2 miles on foot."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "FIND_A_FAIRY", "time": 1768463092, "name": "Hey! Listen!", "description": "Encounter a fairy."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "PRETTY_IN_PINK", "time": 1768508684, "name": "Pretty in Pink", "description": "Kill pinky."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "VEHICULAR_MANSLAUGHTER", "time": 1768713768, "name": "Vehicular Manslaughter", "description": "Defeat an enemy by running it over with a minecart."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "TIL_DEATH", "time": 1768716362, "name": "Til Death...", "description": "Kill the groom."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "LIKE_A_BOSS", "time": 1768723014, "name": "Like a Boss", "description": "Obtain a boss-summoning item."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "DIE_TO_DEAD_MANS_CHEST", "time": 1768893329, "name": "Dead Men Tell No Tales", "description": "You were so preoccupied with whether or not you could open the chest that you didn't stop to think if you should."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "EYE_ON_YOU", "time": 1768893740, "name": "Eye on You", "description": "Defeat the Eye of Cthulhu, an ocular menace who only appears at night."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "ARCHAEOLOGIST", "time": 1768896766, "name": "Archaeologist", "description": "Kill Doctor Bones."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "DECEIVER_OF_FOOLS", "time": 1768985049, "name": "Deceiver of Fools", "description": "Kill a nymph."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "WHERES_MY_HONEY", "time": 1768988953, "name": "Where's My Honey?", "description": "Discover a large bee's hive deep in the jungle."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "THROWING_LINES", "time": 1769030344, "name": "Throwing Lines", "description": "Throw a yoyo."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "THERE_ARE_SOME_WHO_CALL_HIM", "time": 1769667305, "name": "There are Some Who Call Him...", "description": "Kill Tim."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "INTO_ORBIT", "time": 1769675820, "name": "Into Orbit", "description": "You can only go down from here!"}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "HEAD_IN_THE_CLOUDS", "time": 1769676048, "name": "Head in the Clouds", "description": "Equip a pair of wings."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "SLIPPERY_SHINOBI", "time": 1769680533, "name": "Slippery Shinobi", "description": "Defeat King Slime, the lord of all things slimy."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "STICKY_SITUATION", "time": 1769680533, "name": "Sticky Situation", "description": "Survive the slime rain, where gelatinous organisms fall from the sky in droves."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "PET_THE_PET", "time": 1769681187, "name": "Feeling Petty", "description": "Deliver headpats to the town pet."}
+{"player": "76561197970672933", "app_id": 105600, "achievement": "SERVANT_IN_TRAINING", "time": 1769681812, "name": "Servant-in-Training", "description": "Complete your 1st quest for the angler."}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASSOG1_LEVEL10", "time": 1770348057, "name": "Demonic Domination", "description": ""}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASS6_LEVEL10", "time": 1770871840, "name": "Steel Resolve", "description": "Reach Level 10 on The Railforged."}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASSOG4_LEVEL10", "time": 1770946600, "name": "Candlelit Champions", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_sewers", "time": 1770960929, "name": "The Sewers", "description": "Complete the Alley."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "house_upgrade_attic", "time": 1770961703, "name": "House upgrade 1", "description": "Send Frank 1 cat."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "upgrade_storage_1", "time": 1770962175, "name": "Storage upgrade 1", "description": "Send Butch 1 cat."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_prettybow", "time": 1770962400, "name": "Tink reward 1", "description": "Send Tink a kitten."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_caves", "time": 1770970657, "name": "The Caves", "description": "Complete the Sewers."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_foodstorage1", "time": 1770970657, "name": "Food storage upgrade 1", "description": "Send Tracy 1 cat."}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASSOG2_LEVEL10", "time": 1771040657, "name": "Roots Run Deep", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_junkyard", "time": 1771051022, "name": "The Junkyard", "description": "Complete the hard path in the Alley."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_boneyard", "time": 1771133460, "name": "The Boneyard", "description": "Complete the Junkyard."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "jack_shopupgrade1", "time": 1771134155, "name": "Jack's shack upgrade 1", "description": "Send Jack 1 cat."}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASS_MAX_ALL", "time": 1771229510, "name": "Monster Master", "description": "Achieve max level on all clans."}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASSOG6_LEVEL10", "time": 1771229510, "name": "Complete Chrysalis", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_hunter_passive", "time": 1771314208, "name": "Thrill Of The Hunt", "description": "Complete the Boneyard with the Hunter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_mage_passive", "time": 1771314208, "name": "Three", "description": "Complete the Boneyard with the Mage."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_thief_passive", "time": 1771314208, "name": "First Strike", "description": "Complete the Boneyard with the Thief."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_tank_passive", "time": 1771314208, "name": "Bouncer", "description": "Complete the Boneyard with the Tank."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "upgrade_storage_2", "time": 1771316041, "name": "Storage upgrade 2", "description": "Send Butch 10 more cats."}
+{"player": "76561197970672933", "app_id": 2742830, "achievement": "ACH_CLASS6_COVENANTS", "time": 1771452790, "name": "Forged in Fire", "description": "Win a run with all covenants enabled on The Railforged."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_fighter_ability", "time": 1771459500, "name": "Paw Breaker", "description": "Complete the Caves with the Fighter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_mage_ability", "time": 1771459500, "name": "Hyper Beam", "description": "Complete the Caves with the Mage."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_medic_ability", "time": 1771459500, "name": "Ethereal", "description": "Complete the Caves with the Cleric."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_desert", "time": 1771459579, "name": "The Desert", "description": "Complete the Caves and Boneyard."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "quest_begin_gristle", "time": 1771462350, "name": "Throbbing Gristle", "description": "Defeat Guillotina."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_blankcollar1", "time": 1771472187, "name": "Blank collar unlock 1", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_bunker", "time": 1771476956, "name": "The Bunker", "description": "Complete the Desert."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_crater", "time": 1771476956, "name": "The Crater", "description": "Complete the Desert."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_basestats", "time": 1771477533, "name": "Tink reward 2", "description": "Send Tink 10 more kittens."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_fighter_passive", "time": 1771561907, "name": "Dual Wield", "description": "Complete the Boneyard with the Fighter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_medic_passive", "time": 1771561907, "name": "Evil Patron", "description": "Complete the Boneyard with the Cleric."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "quest_begin_leech", "time": 1771737116, "name": "Putrid Leech", "description": "Defeat Guillotina 2."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_necro_passive", "time": 1772061273, "name": "Servus Mortem", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "quest_begin_tinahead", "time": 1772086179, "name": "Guillotinas Head", "description": "Defeat Guillotina 3."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_hunter_ability", "time": 1772148110, "name": "Ball of Spiders", "description": "Complete the Caves with the Hunter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_thief_ability", "time": 1772148110, "name": "Nail Flurry", "description": "Complete the Caves with the Thief."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_inbreeding", "time": 1772148640, "name": "Tink reward 3", "description": "Send Tink 10 more kittens."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_foodstorage2", "time": 1772149297, "name": "Food storage upgrade 2", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_core", "time": 1772163002, "name": "The Core", "description": "Complete the Bunker."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_moon", "time": 1772254473, "name": "The Moon", "description": "Complete the Crater."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_idol1", "time": 1772255330, "name": "Mysterious Idol unlock 1", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_sexuality", "time": 1772336526, "name": "Tink reward 4", "description": "Send Tink 10 more kittens."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "house_upgrade_mediumhouse", "time": 1772336706, "name": "House upgrade 2", "description": "Send Frank 25 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "organ_unlock", "time": 1772440341, "name": "Mystery man upgrade 1", "description": "Send the mystery man a dead cat."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "beaniesquest_complete_NuclearKnife", "time": 1772610741, "name": "Nuclear Knife", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_tags", "time": 1772611485, "name": " Tink reward 5", "description": "Send Tink 10 more kittens."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "jack_shopupgrade2", "time": 1772660478, "name": "Jack's shack upgrade 2", "description": "Send Jack 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_foodstorage3", "time": 1772677663, "name": " Food storage upgrade 3", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_aggression", "time": 1772678053, "name": "Tink reward 6", "description": "Send Tink 10 more kittens."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tink_relationships", "time": 1772698628, "name": " Tink reward 7", "description": "Send Tink 10 more kittens."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_tank_ability", "time": 1772756529, "name": "Suplex", "description": "Complete the Caves with the Tank."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_druid_ability", "time": 1772756529, "name": "Summon Bear", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_blankcollar2", "time": 1772861251, "name": "Blank collar unlock 2", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_necro_ability", "time": 1773310162, "name": "Summon Shade", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_tinkerer_ability", "time": 1773310162, "name": "Mech Suit", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "upgrade_storage_3", "time": 1773355477, "name": "Storage upgrade 3", "description": "Send Butch 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_tinkerer_passive", "time": 1773368894, "name": "Armor Specialist", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_druid_passive", "time": 1773368894, "name": "Suicide Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_foodstorage4", "time": 1773443477, "name": "Food storage upgrade 4", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_fighter_colorless_passive", "time": 1773461947, "name": "Fighters Soul", "description": "Complete the Moon with the Fighter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_hunter_colorless_passive", "time": 1773461947, "name": "Hunters Soul", "description": "Complete the Moon with the Hunter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_medic_colorless_passive", "time": 1773461947, "name": "Clerics Soul", "description": "Complete the Moon with the Cleric."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_necro_colorless_passive", "time": 1773461947, "name": "Necromancers Soul", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_fighter_colorless_ability", "time": 1773554600, "name": "Path Of The Fighter", "description": "Complete the Core with the Fighter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_necro_colorless_ability", "time": 1773554600, "name": "Path Of The Necromancer", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_tinkerer_colorless_ability", "time": 1773554600, "name": "Path Of The Tinkerer", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_druid_colorless_ability", "time": 1773554600, "name": "Path Of The Druid", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_lab", "time": 1773554648, "name": "The Lab", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_idol2", "time": 1773778923, "name": "Mysterious Idol unlock 2", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "jack_shopupgrade3", "time": 1773779358, "name": " Jack's shack upgrade 3", "description": "Send Jack 20 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_psychic_passive", "time": 1773792262, "name": "Gravity Well", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_butcher_passive", "time": 1773792262, "name": "Indigestion", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "quest_begin_blackshard", "time": 1773792262, "name": "Black Shard", "description": "Defeat Zaratana."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "organ_upgrade1", "time": 1773793010, "name": "Mystery man upgrade 2", "description": "Send the mystery man 10 more dead cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_psychic_colorless_ability", "time": 1773878683, "name": "Path Of The Psychic", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_butcher_ability", "time": 1774506144, "name": "Slice And Dice", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_psychic_ability", "time": 1774769936, "name": "Supernova", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_foodstorage5", "time": 1776295631, "name": "Food storage upgrade 5", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_monk_passive", "time": 1776307885, "name": "Unstoppable", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "meat_world_open", "time": 1776307885, "name": "The Throbbing Domain", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_mage_helmet", "time": 1776310399, "name": "Mage Hat", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_medic_helmet", "time": 1776310399, "name": "Cleric's Mitre", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_monk_helmet", "time": 1776310399, "name": "Head Brand", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_monk_ability", "time": 1776398103, "name": "Hundred Hand Slap", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_hunter_helmet", "time": 1776400120, "name": "Hunter Cap", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_necro_helmet", "time": 1776400120, "name": "Spider Hat", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_druid_helmet", "time": 1776400120, "name": "Mushroom Hat", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_hunter_colorless_ability", "time": 1776672816, "name": "Path Of The Hunter", "description": "Complete the Core with the Hunter."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_medic_colorless_ability", "time": 1776672816, "name": "Path Of The Cleric", "description": "Complete the Core with the Cleric."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_thief_colorless_ability", "time": 1776672816, "name": "Path Of The Thief", "description": "Complete the Core with the Thief."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "class_unlock_tank_colorless_ability", "time": 1776672816, "name": "Path Of The Tank", "description": "Complete the Core with the Tank."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_iceage", "time": 1776899734, "name": "The Iceage", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "map_unlock_jurassic", "time": 1776904197, "name": "The Jurassic", "description": ""}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "upgrade_storage_4", "time": 1776904197, "name": "Storage upgrade 4", "description": "Send Butch 15 more cats."}
+{"player": "76561197970672933", "app_id": 686060, "achievement": "tracy_blankcollar3", "time": 1776980705, "name": "Blank collar unlock 3", "description": "Send Tracy 10 more cats."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "ShapeShifter1", "time": 1777084693, "name": "Shapeshifter I", "description": "Deliver 1,000 shapes to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Architecture", "time": 1777090814, "name": "Architecture", "description": "Save a blueprint"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "ShapeShifter2", "time": 1777090814, "name": "Shapeshifter II", "description": "Deliver 10,000 shapes to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "ShapeShifter3", "time": 1777104289, "name": "Shapeshifter III", "description": "Deliver 100,000 shapes to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Stience", "time": 1777168417, "name": "Stience", "description": "Spend 5,000 research credits"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "INeedTrains", "time": 1777183374, "name": "I need Trains", "description": "Have 500 space belts"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Promotion", "time": 1777193812, "name": "Promotion", "description": "Reach Operator Level 10"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "VortexGrowth", "time": 1777193812, "name": "Feed 'em All", "description": "Unlock all Vortex inputs"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "ChooChoo", "time": 1777282679, "name": "Choo Choo", "description": "Have 3 locomotives"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Certified", "time": 1777358755, "name": "Certified", "description": "Earn your operator license"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Player", "time": 1777358755, "name": "Player", "description": "Unlock 10 achievements"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Specialist", "time": 1777400499, "name": "Specialist", "description": "Reach level 10 on any operator shape"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Faster", "time": 1777401598, "name": "Faster", "description": "Unlock maximum speed"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Hyperdrive", "time": 1777402792, "name": "Hyperdrive", "description": "Upgrade trains to their maximum speed"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "MasterOfLogistics", "time": 1777454196, "name": "Master of Logistics", "description": "Have more than 2,000 rails"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Scutoid", "time": 1777455928, "name": "Scutoid", "description": "Spend 50,000 research credits"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "ShapeShifter4", "time": 1777460088, "name": "Shapeshifter IV", "description": "Deliver 1,000,000 shapes to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "VanDamme", "time": 1777460088, "name": "Van Damme", "description": "Have 100 T-splitters"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "AssemblyLine", "time": 1777487148, "name": "Assembly Line", "description": "Have 100 machine platforms"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Career", "time": 1777507587, "name": "Career", "description": "Reach Operator Level 50"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "MilkyWay", "time": 1777515090, "name": "Milky Way", "description": "Have 2,000 space belts"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Ranma", "time": 1777515090, "name": "Ranma", "description": "Have 100 swappers"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "RichardSanchez", "time": 1777516344, "name": "Richard Sanchez", "description": "Spend 150,000 research credits"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "EmergingOperator", "time": 1777545448, "name": "Emerging Operator", "description": "Deliver more than 300 valid shapes per second to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Serious", "time": 1777545448, "name": "Serious", "description": "Unlock 25 achievements"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "TrainDelivery", "time": 1777545448, "name": "What happens to the Driver?", "description": "Deliver more than 2,500 valid shapes in under five seconds to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Marathon", "time": 1777597565, "name": "Marathon", "description": "Reach Operator Level 100"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "CopyPasta", "time": 1777678879, "name": "Copy-Pasta", "description": "Place a blueprint with 1,000 or more structures"}
+{"player": "76561197970672933", "app_id": 3720420, "achievement": "ACH_001", "time": 1777697666, "name": "Vengeance Begins", "description": "Start your first adventure."}
+{"player": "76561197970672933", "app_id": 3720420, "achievement": "ACH_029", "time": 1777698491, "name": "Hoist by Your Own Petard", "description": "Get killed by a bomb."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "MinMaxer", "time": 1777793264, "name": "Min-Maxer", "description": "Reach level 20 on any operator shape"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "ImGonnaBe", "time": 1777967097, "name": "I'm gonna be", "description": "Reach milestone 9 in any Classic mode scenario"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Gauge", "time": 1777968046, "name": "Gauge", "description": "Have 23 locomotives"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "CantStop", "time": 1778127564, "name": "Can't Stop", "description": "Reach Operator Level 250"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Peak", "time": 1778127569, "name": "Peak", "description": "Reach level 30 on any operator shape"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "CaptainFuture", "time": 1778147956, "name": "Captain Future", "description": "Unlock all milestones and shop items"}
+{"player": "76561197970672933", "app_id": 3720420, "achievement": "ACH_002", "time": 1778203703, "name": "Lord of the Wood", "description": "Clear Darkwing Forest."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "LuckyNumberSlevin", "time": 1778739835, "name": "Lucky number Slevin", "description": "Reach milestone 7 in Classic - Hard or Classic - Insane"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "TheLogo", "time": 1778982730, "name": "The Logo!", "description": "Deliver the shapez 2 logo to the Vortex"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "YellowBug", "time": 1778985956, "name": "Yellow Bug", "description": "Deliver 5,000 Yellow Bug shapes in Classic - Regular"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "FloorBase", "time": 1778989506, "name": "Level Base", "description": "Reach level 5 on all operator shapes"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_56", "time": 1779174500, "name": "Welcome to Japan", "description": "Complete The Opening Act."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_20", "time": 1779174896, "name": "Smashcot", "description": "Smash your first Regional Mascot."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_57", "time": 1779176110, "name": "First of Many", "description": "Complete your first Qualifier event."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_21", "time": 1779176113, "name": "On the Board", "description": "Win your first Horizon Festival Race event."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_13", "time": 1779176257, "name": "Four Swords", "description": "Complete a LINK Skill."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_16", "time": 1779176856, "name": "Dedicated Tourist", "description": "Earn 3 Stars on any Day Trip Story Chapter."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_1", "time": 1779178182, "name": "Welcome to Horizon", "description": "Earn the Yellow Wristband and join the Horizon Festival."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_2", "time": 1779179182, "name": "Stamping Ground", "description": "Earn the Yellow Stamp for your Collection Journal."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_15", "time": 1779180913, "name": "Blank Slate", "description": "Purchase the Yashiki Player House."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "MAMmon", "time": 1779217460, "name": "MAMmon", "description": "Reach level 10 or higher on any random operator shape"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_11", "time": 1779260183, "name": "Another Lap Won't Hurt", "description": "Set a lap time at a Time Attack Circuit."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_41", "time": 1779260495, "name": "Pin It!", "description": "Discover 10 Landmarks."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_14", "time": 1779260927, "name": "Carkour!", "description": "Complete a Horizon Rush course."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_5", "time": 1779260949, "name": "Festival Fan", "description": "Earn the Green Horizon Festival Wristband."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_9", "time": 1779263452, "name": "A Fine Addition To My Collection", "description": "Discover and claim a Treasure Car."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_7", "time": 1779263667, "name": "Seeing the Sights", "description": "Earn the Green Stamp in your Collection Journal."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_12", "time": 1779264337, "name": "Fresh Tire Smoke", "description": "Complete a Drag Meet."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "JackOfAllTrades", "time": 1779307967, "name": "Jack of All Trades", "description": "Reach level 10 on all operator shapes"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_18", "time": 1779316794, "name": "Meching My Way Downtown", "description": "Complete the Mech My Day Showcase Event."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_6", "time": 1779316824, "name": "Making Waves", "description": "Earn the Blue Horizon Festival Wristband."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_22", "time": 1779325241, "name": "What, Like It's Hard?", "description": "Earn the Pink Horizon Festival Wristband."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_17", "time": 1779399183, "name": "First Love", "description": "Purchase a car from the Autoshow."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_10", "time": 1779404233, "name": "Bargain Hunt", "description": "Purchase an Aftermarket Car."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_35", "time": 1779411057, "name": "A Whole New World", "description": "Drive any R Class Car."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_3", "time": 1779417021, "name": "Just Getting Started", "description": "Complete your first Touge event."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_8", "time": 1779417038, "name": "Travelling All Around", "description": "Earn the Blue Stamp in your Collection Journal."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_33", "time": 1779421162, "name": "Ascending New Heights", "description": "Complete the Flight Club Showcase Event."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_23", "time": 1779421166, "name": "Orange You Glad You Made It?", "description": "Earn the Orange Horizon Festival Wristband."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_47", "time": 1779499573, "name": "Treasure Hunter", "description": "Discover and claim 9 Treasure Cars."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_27", "time": 1779500734, "name": "Tokyo Resident", "description": "Complete 33 activities in the Tokyo City Region."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_24", "time": 1779786873, "name": "Making Your Own Path", "description": "Earn the Pink Stamp in your Collection Journal."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "LiftOff", "time": 1779822521, "name": "Lift Off", "description": "Launch a trading rocket in the Manufacture mode"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Apollo13", "time": 1779822777, "name": "Apollo 13", "description": "Launch 13 trading rockets in the Manufacture mode"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_49", "time": 1779871884, "name": "Feel the Rush", "description": "Complete 3 Horizon Rush events."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_42", "time": 1779871904, "name": "In The Spotlight", "description": "Earn the Purple Horizon Festival Wristband."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_37", "time": 1779872112, "name": "To The Moon", "description": "Earn at least 1 Star at the Irokawa Launch Danger Sign."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Katyusha", "time": 1779914914, "name": "Space Program", "description": "Launch 100 trading rockets in the Manufacture mode"}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Acceptance", "time": 1779919068, "name": "Acceptance", "description": "Complete milestone 4 in Manufacture mode"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_4", "time": 1779924198, "name": "Working 9 to 5", "description": "Complete your first Job."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "SpaceRoute66", "time": 1779937324, "name": "Space Route 66", "description": "Launch 1,000 trading rockets in the Manufacture mode"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_25", "time": 1780002938, "name": "Hey! Listen!", "description": "Earn the Orange Stamp in your Collection Journal."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_32", "time": 1780004162, "name": "Collector", "description": "Collect 100 different cars."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_40", "time": 1780117160, "name": "Played-List", "description": "Earn all Playlist points for a Season."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_26", "time": 1780383765, "name": "Racking Up The Miles", "description": "Discover all 10 Regions."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_43", "time": 1780389204, "name": "Horizon Legend", "description": "Earn the Gold Horizon Festival Wristband and become a Horizon Legend."}
+{"player": "76561197970672933", "app_id": 2162800, "achievement": "Searching", "time": 1780621302, "name": "Searching", "description": "Complete milestone 6 in Manufacture mode"}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_44", "time": 1780716269, "name": "What an Adventure!", "description": "Earn the Purple Stamp in your Collection Journal."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_45", "time": 1780910621, "name": "Master Explorer", "description": "Earn the Gold Stamp and become a Master Explorer."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_31", "time": 1780991738, "name": "Show Me What You've Got!", "description": "Display 3 different cars in your Garage at the same time."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_39", "time": 1781140611, "name": "Track Day", "description": "Set a lap time at a Time Attack Circuit while driving any Track Toy."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_36", "time": 1781233724, "name": "Even Playing Field", "description": "Complete a Race Event within a Spec Racing Championship."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_52", "time": 1781505931, "name": "Gotta Smash 'Em All", "description": "Smash 200 Regional Mascots."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_54", "time": 1781935217, "name": "Racing Aficionado", "description": "Win 57 Horizon Festival Race Events."}
+{"player": "76561197970672933", "app_id": 2483190, "achievement": "ACHIEVEMENT_48", "time": 1782854577, "name": "The Horizon Cartographer", "description": "Reveal the entire Map."}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_first_blood", "time": 1784011842, "name": "First Blood", "description": "Kill your first enemy"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_ascension_0", "time": 1784019027, "name": "Peasant", "description": "Achieve victory for the first time"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_no_castle_damage", "time": 1784083823, "name": "No Castle Damage", "description": "Beat a level without taking any castle damage"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_high_morale", "time": 1784097380, "name": "High Morale", "description": "Reach 100 morale"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_diversity", "time": 1784350848, "name": "Collect them all", "description": "Have at least one unit of every class on the battlefield at once"}
+{"player": "76561197970672933", "app_id": 2097570, "achievement": "COMPLETE_TUTORIAL_ACH", "time": 1784712324, "name": "Baby Steps", "description": "Complete the tutorial."}
+{"player": "76561197970672933", "app_id": 2097570, "achievement": "BEAT_MOTHERSHIP_ACH", "time": 1784714526, "name": "Big Mom", "description": "Defeat the Mothership."}
+{"player": "76561197970672933", "app_id": 1028310, "achievement": "A_EXPLORE_VILLAGE", "time": 1784772231, "name": "In the Isle's Shadow", "description": ""}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_bosses_village", "time": 1784865461, "name": "Lords of Village", "description": "Beat each boss of the Village"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_bosses_dark_realm", "time": 1785192680, "name": "Lords of Dark Realm", "description": "Beat each boss of the Dark Realm"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_army_quantity", "time": 1785299055, "name": "Strength in Numbers", "description": "Have 40 units on the battlefield at once"}
+{"player": "76561197970672933", "app_id": 2753900, "achievement": "ach_challenge_ascension_3", "time": 1785299135, "name": "Militia", "description": "Achieve victory on Threat level 3"}
+{"player": "76561197970672933", "app_id": 2097570, "achievement": "BOMB_LIMIT_ACH", "time": 1787037075, "name": "Limit Break", "description": "Go over the bomb limit."}
+{"player": "76561197970672933", "app_id": 2097570, "achievement": "OVERHEAT_JUNK_ACH", "time": 1787037391, "name": "Trash Fire", "description": "Overheat with a Junk card."}
+{"player": "76561197970672933", "app_id": 2097570, "achievement": "BEAT_BLOB_ACH", "time": 1787037475, "name": "Jello", "description": "Defeat the Megablob."}
+{"player": "76561197970672933", "app_id": 2071280, "achievement": "LevelUpHero", "time": 1788078261, "name": "Once upon a time ", "description": "Level up a Hero during a game "}
+{"player": "76561197970672933", "app_id": 2071280, "achievement": "ReachChapter2", "time": 1788222498, "name": "Chapter 2 ", "description": "Reach Chapter 2 "}
+{"player": "76561197970672933", "app_id": 2071280, "achievement": "SelectUltimateAbility", "time": 1788222634, "name": "Secret Technique ", "description": "Select an Ultimate ability during a game "}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_17", "time": 1788303159, "name": "Mineral field depleted", "description": "Deplete 1 Vein."}
+{"player": "76561197970672933", "app_id": 2071280, "achievement": "DefeatStingyJack", "time": 1788749727, "name": "Jack O'Lantern", "description": "Defeat Stingy Jack"}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_93", "time": 1788756536, "name": "Small factory", "description": "Reach a total power generation of 20MW."}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_99", "time": 1788853345, "name": "Infinite Factory II", "description": "Exceed a total energy consumption of 1TJ."}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_9", "time": 1789514762, "name": "Blackbox designer", "description": "Copy and save a Blueprint."}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_94", "time": 1789515129, "name": "Medium factory", "description": "Reach a total power generation of 100MW."}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_92", "time": 1789519318, "name": "Backup plan", "description": "Build a Star Cluster with an energy storage capacity of 27GJ or more."}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_27", "time": 1789531507, "name": "Tickets please!", "description": "Establish an Interstellar Logistics Transportation line."}
+{"player": "76561197970672933", "app_id": 1366540, "achievement": "ACHIEVEMENT_122", "time": 1789531621, "name": "Right Under My Nose", "description": "Land on a planet that is 8000m or closer to a Dark Fog Hive."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "DATA_ERROR_STEAM_GLOBAL_ACHIEVEMENT", "time": 1791328128, "name": "DATA ERROR: Steam Global Achievement%", "description": "Notice: Achievements were added years after release, in different years, so unfortunately global rates are all way off."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "STORM_TROOPER", "time": 1791330752, "name": "Storm Trooper", "description": "Miss 5 shots in a row."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "THERES_MORE_WHERE_THAT_CAME_FROM", "time": 1791331178, "name": "There's More Where That Came From", "description": "Lose and replace a weapon in the middle of a single battle."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "FOR_EMERGENCIES_ONLY", "time": 1791332117, "name": "For Emergencies Only", "description": "Gain matter by ramming a robot."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "SPOT_THEM_FIRST", "time": 1791332507, "name": "Spot Them First", "description": "Use a utility to increase sight range."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "ORGAN_HARVEST", "time": 1791333029, "name": "Organ Harvest", "description": "Deliberately target a non-hostile non-combat 0b10 robot."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "UNINVITED_GUEST", "time": 1791334339, "name": "Uninvited Guest", "description": "Be spotted by an Operator that then summons reinforcements from its Terminal."}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "HYDRA", "time": 1791334934, "name": "Hydra", "description": ""}
+{"player": "76561197970672933", "app_id": 722730, "achievement": "CRACK_SHOT", "time": 1791334944, "name": "Crack Shot", "description": "Hit 10 shots in a row."}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "CompleteTutorial", "time": 1791758359, "name": "Baby Steps", "description": "Complete the tutorial"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinChapter1", "time": 1791774369, "name": "First Contact", "description": "Complete Chapter 1"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "HiveUnlocked", "time": 1791774369, "name": "Beekeeper", "description": "Unlock Hex Prince"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "NessieUnlocked", "time": 1791776402, "name": "Fishbait", "description": "Unlock Whisperer"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "ShamblerUnlocked", "time": 1791779510, "name": "In Shambles", "description": "Unlock Riftmaker"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinChapter2", "time": 1791780707, "name": "Invasion", "description": "Complete Chapter 2"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "HemophageUnlocked", "time": 1791855963, "name": "Red Wedding", "description": "Unlock Blood Beast"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "EclipseUnlocked", "time": 1791875004, "name": "Egress", "description": "Unlock The Exalted"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinChapter3", "time": 1791875021, "name": "Apocalypse", "description": "Complete Chapter 3"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "OverseerUnlocked", "time": 1791972590, "name": "Convergence", "description": "Unlock Overseer"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinChapter4", "time": 1792382499, "name": "Post-Apocalypse", "description": "Complete Chapter 4"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "GrandmasterUnlocked", "time": 1792382637, "name": "Queen's Gambit", "description": "Unlock Duchess"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinChapter5", "time": 1792709894, "name": "Impossible", "description": "Complete Chapter 5"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinChapter6", "time": 1792733460, "name": "This Is Only The Beginning...", "description": "Complete Chapter 6"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinAutoroller", "time": 1792733460, "name": "Beep Boop", "description": "Complete the Robo-World"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinWarpedOnly", "time": 1792736609, "name": "Wibbly Wobbly", "description": "Complete the Strange World"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinCrampedGrid", "time": 1792740837, "name": "Small Potatoes", "description": "Complete the Pocket Universe"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinDaily", "time": 1792794974, "name": "An Apple a Day...", "description": "Complete the Daily Planet"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinLightspeed", "time": 1792811335, "name": "Gotta Go Fast", "description": "Complete the Chronoverse"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinPowerless", "time": 1793046684, "name": "Where We're Going, We Won't Need Eyes To See", "description": "Complete the Dead Space"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinBlackCat", "time": 1793137899, "name": "Meow", "description": "Complete the Full Moon"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinAstralOnly", "time": 1793146325, "name": "Written In The Stars", "description": "Complete the Star Nebula"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinCataclysm", "time": 1793146325, "name": "Judgement Day", "description": "Complete the Doomed World"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinPermaArtifacts", "time": 1793221436, "name": "Swallowed Whole", "description": "Complete The Maw"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinMoneybags", "time": 1793226149, "name": "Eat The Rich", "description": "Complete the Luxury Axiom"}
+{"player": "76561197970672933", "app_id": 499170, "achievement": "HEROES", "time": 1793239691, "name": "Heroes", "description": "Finish the initial Heroes campaign."}
+{"player": "76561197970672933", "app_id": 499170, "achievement": "GOLD_HM", "time": 1793254614, "name": "Gold HxM", "description": "Open the HxM gold room."}
+{"player": "76561197970672933", "app_id": 499170, "achievement": "MIRRORS", "time": 1793254614, "name": "Mirror Isles", "description": "Finish the initial Mirror Isles campaign."}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinDailyMultiverse", "time": 1793660080, "name": "...Keeps the Doctor Away", "description": "Complete the Daily Multiverse"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "COMPLETE_TUTORIAL", "time": 1793678857, "name": "Future Legend", "description": "Complete the tutorial"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "ELITE_WIN", "time": 1793683793, "name": "Puck Dynasty", "description": "Win a game versus an elite team"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SENSITIVE_SKIN", "time": 1793683793, "name": "Sensitive Skin", "description": "Become enraged 30 times in one game"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "MERCY", "time": 1793685507, "name": "Blowout King", "description": "Win an elite game with the mercy rule"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SEEING_RED", "time": 1793685507, "name": "Deviled Egg", "description": "Injure an opponent while enraged"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "WIN_ACT1", "time": 1793685935, "name": "Octo-Approved", "description": "Win act 1"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_EXPLODING_PUCK", "time": 1793686343, "name": "Exploding Puck", "description": "Knock down 10 skaters with a shot"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "WIN_ACT2", "time": 1793689003, "name": "Cult-Crusher", "description": "Win act 2"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_D20", "time": 1793689003, "name": "D20", "description": "Trigger critical shots 8 times in the same game"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "WIN_ACT3", "time": 1793689322, "name": "Conquered Greens", "description": "Win act 3"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_ELIMINATOR", "time": 1793689325, "name": "Dominator Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SWEET_SPOT", "time": 1793690172, "name": "Sweet Spot", "description": "Score 25 one-timer goals"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "SCORING_SQUAD", "time": 1793690850, "name": "Balanced Offense", "description": "Every player score 1 goal"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_PROBE", "time": 1793742871, "name": "Prod", "description": "Injure 10 skaters"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_FART_OVR", "time": 1793746894, "name": "Special Undies", "description": "Hear 20 farts in a single game"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_OZZIE_OIOIOI", "time": 1793746894, "name": "Ozzie Oioioi", "description": "Make 3 or more opponents dance at once with Disco"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SILENT_HERO", "time": 1793748607, "name": "Silent Hero", "description": "Have a skater get 10 assists in a single run without scoring a goal"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_KIRBY", "time": 1793749252, "name": "Ricky Kirby", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_STUMPLE", "time": 1793752088, "name": "Stu Stumple", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "THROW_STICK", "time": 1793783739, "name": "Totally Legal", "description": "Knock out 50 opponents with a thrown stick"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "HAT_TRICK", "time": 1793783838, "name": "Three-Peat Feat", "description": "Record 10 hat tricks"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_EXTRA_GRAVY", "time": 1793784169, "name": "Extra Gravy", "description": "Have the same skater get 15 assists in a single run"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_PURGATORY", "time": 1793784621, "name": "Purgatory", "description": "Have a skater score in 8 consecutive games"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_JAR_OF_TEARS", "time": 1793785580, "name": "Jar of Tears", "description": "Lose 10 runs"}
+{"player": "76561197970672933", "app_id": 3917700, "achievement": "WinUltimateEnding", "time": 1793821228, "name": "...The End", "description": "Complete the Ultimate Earth. Thanks for playing!"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_JUAN_PEPITO", "time": 1793960801, "name": "Ryan Pepito", "description": "Injure 30 opponents"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_BLOWTORCH", "time": 1793962709, "name": "Blowtorch", "description": "Score a critical-shot goal while enraged"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_GOLDEN_RESILIENCE", "time": 1794039150, "name": "Royal Treatment", "description": "Get injured 5 times while wearing the Golden Helmet"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "40_SHOTS", "time": 1794041001, "name": "Peppered", "description": "Register 40 shots in a game"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_BLOOD_BONUS", "time": 1794041004, "name": "Pain Points", "description": "Score 5 goals with injured skaters in the same run"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_WOBBLY_MC_SHATTERFACE", "time": 1794041978, "name": "Wobbly McShatterface", "description": "Break 10 glass panes"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_BEAR_GROHL", "time": 1794129954, "name": "Bear Grohl", "description": "Knock out Bear Grohl 5 times"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_ZINEDINE_ZIDANEJAD", "time": 1794130131, "name": "Zinedine Zidanejad", "description": "Score 5 goals with a curve-ball shot"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "KNOCKDOWN_SWEEP", "time": 1794132948, "name": "Palace of Pain", "description": "Knock out every opposing skater on the ice at once"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_KENT_LEVAYLAPUCK", "time": 1794186581, "name": "Kent Levaylapuck", "description": "Yeet 25 skaters"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SALLY", "time": 1794190476, "name": "Sally Poppins", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_GEDEON_LAMOUSTACHE", "time": 1794190682, "name": "Gedeon Lamoustache", "description": "Cause 20 puck losses with the kazoo"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_LINES", "time": 1794191050, "name": "Double Decker Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_MARK_BENCH", "time": 1794264038, "name": "Mark Bench", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_SLAPSHOT", "time": 1794264038, "name": "Slapshot Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_TRIO", "time": 1794264038, "name": "Trio Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_NORMAN_NORM", "time": 1794266130, "name": "Norman Norm", "description": "Have a skater with all attributes at 90 or above"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_MUSHARONI", "time": 1794266158, "name": "Mush-a-roni", "description": "Have a skater with 100 shot power and 100 speed"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_PRINCE_TRISTAN_ARTHUR", "time": 1794266787, "name": "Prince Tristan Arthur XIV", "description": "Knock out Prince Tristan Arthur XIV 25 times"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_GENERALMANAGER", "time": 1794266834, "name": "General Manager Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_CAN_OF_WORMS", "time": 1794294846, "name": "Can of Worms", "description": "Visit Training 30 times"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_REFEREE", "time": 1794296426, "name": "Referee Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 499170, "achievement": "PROMISE", "time": 1794348751, "name": "Beamcasters", "description": "Finish the initial Beamcasters campaign."}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_TURBO_CRUTCH", "time": 1794385207, "name": "Turbo Crutch", "description": "Have 3 players injured on the ice at the same time"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_FOILED", "time": 1794385244, "name": "Foiled", "description": "Injure your opponent 5 times in the same game"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "BENCH_QUEST_BORING_DUDE", "time": 1794390043, "name": "Quest: Boring Dude", "description": "Have 8 talents at the same time"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "BENCH_QUEST_KOVALSKI", "time": 1794391146, "name": "Quest: Freddy Kovalski", "description": "Score 20 goals in a single run"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_FROZEN_PEAS", "time": 1794567312, "name": "Frozen Peas", "description": "Have a single skater receive 3 injuries in the same run"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "BENCH_QUEST_STUMPLE", "time": 1794567393, "name": "Quest: Stu Stumple", "description": "Have 4 injuries at the same time"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "BENCH_QUEST_MARK_BENCH", "time": 1794787897, "name": "Quest: Mark Bench", "description": "Mark Bench plays every game of the run and is never benched. Win the run"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_SPEEDY", "time": 1794787976, "name": "Speedy Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_GOALIE_HEADSHOT", "time": 1794801459, "name": "Goalie Headshot", "description": "Get knocked out by a Crusader goalie 10 times"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_GRANDMAS_BROTH", "time": 1794804610, "name": "Grandma's Broth", "description": "Heal 25 injuries"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_WALTER_HOFFMAN", "time": 1794981503, "name": "Walter Hoffman", "description": "Score 25 breakaway goals"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_TWIG_TAX", "time": 1794982077, "name": "Twig Tax", "description": "Break 50 sticks"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_RELIC_FREEZER", "time": 1794983970, "name": "Relic Freezer", "description": "Win against the Cultists 10 times"}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_41", "time": 1795319937, "name": "Hearthwarming", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_42", "time": 1795327311, "name": "Sugar Wrath", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_43", "time": 1795330740, "name": "Legally Unspecified Tincture", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_44", "time": 1795335842, "name": "Hull Frozen Over", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_45", "time": 1795337697, "name": "He Loved You", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_ROYAL_REST", "time": 1795414672, "name": "Royal Rest", "description": "Play 10 games with a Golden Helmet wearer on the bench"}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_51", "time": 1795501144, "name": "Murdered + Acquired", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_59", "time": 1795506266, "name": "Does The Skag Die?", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_60", "time": 1795586241, "name": "Gimme a Hand(s)", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_54", "time": 1795841356, "name": "Reach Exceeded", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_61", "time": 1795923311, "name": "Harmony Awaits", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_62", "time": 1795925337, "name": "Wild at Heart", "description": ""}
+{"player": "76561197970672933", "app_id": 1285190, "achievement": "Achievement_12", "time": 1795997736, "name": "Shoot the Moon", "description": "Complete the Creep Impact world event."}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "HEADSHOT_REDIRECT", "time": 1796610033, "name": "Dental Toughness", "description": "Score a goal with the headshot redirect"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SERGEI_LANCELOV", "time": 1796610959, "name": "Sergei Lancelov", "description": "Win 5 times against the Crusaders"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SQUAD_STATREWARDS", "time": 1796611393, "name": "Stats Squad", "description": ""}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_DEFENSE_TELEPORT", "time": 1796615231, "name": "Teleport", "description": "Knock out 20 skaters on a breakaway with a bodycheck"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_FART_IMMUNITY", "time": 1796870120, "name": "Hockey Bag", "description": "Fart while immune"}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_PRESSURE_COOKER", "time": 1796871604, "name": "Pressure Cooker", "description": "Win a run while your highest OVR skater has 0 goals"}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRGemSkull1", "time": 1797118899, "name": "The Nameless Skull", "description": "Release the energies held within the Mist King's Gembloom Skull."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAct1Complete", "time": 1797122143, "name": "The Mad Wolf", "description": "Complete Act 1."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAscend1", "time": 1797229304, "name": "The Ascendant", "description": "Choose an Ascendancy by completing an Ascendancy Trial."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAbyssHubEntered", "time": 1797235584, "name": "Into the Abyss", "description": "Discover the Well of Souls."}
+{"player": "76561197970672933", "app_id": 1566200, "achievement": "UNLOCK_V2_SLAPSHART", "time": 1797316687, "name": "Slapshart", "description": "Use the Gas ability 50 times"}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAct2Complete", "time": 1797368130, "name": "The Faridun King", "description": "Complete Act 2."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRFiftyRareChests", "time": 1797385106, "name": "Treasure Hunter", "description": "Open 50 Rare Chests."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRGemSkull2", "time": 1797495346, "name": "The Azak Skull", "description": "Release the energies held within the Bog Witch's Gemrot Skull."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAct3Complete", "time": 1797641337, "name": "The Royal Thaumaturge", "description": "Complete Act 3."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRTenUniquesIdentified", "time": 1797715514, "name": "Illustrious Collector", "description": "Identify 10 Unique Items."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAscend2", "time": 1797718003, "name": "Transcendance", "description": "Earn your 2nd set of Ascendancy Skill Points in an Ascendancy Trial."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRKalguuranTombAct4Entered", "time": 1797814993, "name": "Forced Entry", "description": "Discover the Deserted Kalguuran Post."}
+{"player": "76561197970672933", "app_id": 2694490, "achievement": "FRAct4Complete", "time": 1797821632, "name": "Way of the Chieftain", "description": "Complete Act 4."}
+{"player": "76561198030973890", "app_id": 275850, "achievement": "GETTINGON", "time": 1768684259, "name": "Stranger in a Strange Land", "description": "Attain ‘Robust’ status in Extreme Survival"}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_56", "time": 1779324099, "name": "Welcome to Japan", "description": "Complete The Opening Act."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_13", "time": 1779324463, "name": "Four Swords", "description": "Complete a LINK Skill."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_57", "time": 1779325700, "name": "First of Many", "description": "Complete your first Qualifier event."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_21", "time": 1779325703, "name": "On the Board", "description": "Win your first Horizon Festival Race event."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_10", "time": 1779326500, "name": "Bargain Hunt", "description": "Purchase an Aftermarket Car."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_11", "time": 1779326601, "name": "Another Lap Won't Hurt", "description": "Set a lap time at a Time Attack Circuit."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_1", "time": 1779327268, "name": "Welcome to Horizon", "description": "Earn the Yellow Wristband and join the Horizon Festival."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_20", "time": 1779417816, "name": "Smashcot", "description": "Smash your first Regional Mascot."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_4", "time": 1779418543, "name": "Working 9 to 5", "description": "Complete your first Job."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_41", "time": 1779419050, "name": "Pin It!", "description": "Discover 10 Landmarks."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_17", "time": 1779419732, "name": "First Love", "description": "Purchase a car from the Autoshow."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_2", "time": 1779420013, "name": "Stamping Ground", "description": "Earn the Yellow Stamp for your Collection Journal."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_14", "time": 1779421248, "name": "Carkour!", "description": "Complete a Horizon Rush course."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_5", "time": 1779421260, "name": "Festival Fan", "description": "Earn the Green Horizon Festival Wristband."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_7", "time": 1779494449, "name": "Seeing the Sights", "description": "Earn the Green Stamp in your Collection Journal."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_27", "time": 1779555573, "name": "Tokyo Resident", "description": "Complete 33 activities in the Tokyo City Region."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_12", "time": 1779557969, "name": "Fresh Tire Smoke", "description": "Complete a Drag Meet."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_3", "time": 1779564368, "name": "Just Getting Started", "description": "Complete your first Touge event."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_8", "time": 1779564383, "name": "Travelling All Around", "description": "Earn the Blue Stamp in your Collection Journal."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_18", "time": 1779586687, "name": "Meching My Way Downtown", "description": "Complete the Mech My Day Showcase Event."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_6", "time": 1779586708, "name": "Making Waves", "description": "Earn the Blue Horizon Festival Wristband."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_34", "time": 1779686753, "name": "Parking All Over The World", "description": "Park at 3 different Car Meets."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_24", "time": 1779687185, "name": "Making Your Own Path", "description": "Earn the Pink Stamp in your Collection Journal."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_9", "time": 1779764097, "name": "A Fine Addition To My Collection", "description": "Discover and claim a Treasure Car."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_15", "time": 1779764975, "name": "Blank Slate", "description": "Purchase the Yashiki Player House."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_22", "time": 1779849834, "name": "What, Like It's Hard?", "description": "Earn the Pink Horizon Festival Wristband."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_32", "time": 1780517313, "name": "Collector", "description": "Collect 100 different cars."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_33", "time": 1780536939, "name": "Ascending New Heights", "description": "Complete the Flight Club Showcase Event."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_23", "time": 1780536958, "name": "Orange You Glad You Made It?", "description": "Earn the Orange Horizon Festival Wristband."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_25", "time": 1780632067, "name": "Hey! Listen!", "description": "Earn the Orange Stamp in your Collection Journal."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_49", "time": 1781050095, "name": "Feel the Rush", "description": "Complete 3 Horizon Rush events."}
+{"player": "76561198030973890", "app_id": 2483190, "achievement": "ACHIEVEMENT_42", "time": 1781050553, "name": "In The Spotlight", "description": "Earn the Purple Horizon Festival Wristband."}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "24", "time": 1783721504, "name": "Fisherman", "description": "Catch 10 different fish."}
+{"player": "76561198030973890", "app_id": 1374490, "achievement": "ArtisanNovice", "time": 1784494004, "name": "Stab, Slash, Crush!", "description": ""}
+{"player": "76561198030973890", "app_id": 1374490, "achievement": "CookingNovice", "time": 1784494347, "name": "One Misthalin Star", "description": ""}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "a0", "time": 1784576665, "name": "Greenhorn", "description": "Earn 15,000g"}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "27", "time": 1784905889, "name": "Mother Catch", "description": "Catch 100 fish."}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "25", "time": 1784905919, "name": "Ol' Mariner", "description": "Catch 24 different fish."}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "20", "time": 1784918572, "name": "D.I.Y.", "description": "Craft 15 different items."}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "1", "time": 1784924783, "name": "Cowpoke", "description": "Earn 50,000g"}
+{"player": "76561198030973890", "app_id": 413150, "achievement": "37", "time": 1785081995, "name": "Blue Ribbon", "description": "Get 1st place in the Stardew Valley Fair competition."}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_POD", "time": 1785103524, "name": "Shelter", "description": "Construct your first living compartment"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFTED_TOTAL_10", "time": 1785103788, "name": "Barely surviving", "description": "Craft 10 items"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "FOUND_IRIDIUM", "time": 1785105842, "name": "The Rare Red Ore", "description": "Find Iridium"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_FOODGROWER", "time": 1785111675, "name": "Vegetables in space", "description": "Craft your first food grower"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "FOUND_GOLDENSEED", "time": 1785111675, "name": "Golden flower", "description": ""}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "REACH_BLUE_SKY", "time": 1785114761, "name": "New Sky", "description": "Reach full blue sky"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_NUCLEAR", "time": 1785115461, "name": "What could go wrong?", "description": "Craft your first nuclear reactor"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFTED_TOTAL_100", "time": 1785198700, "name": "Getting comfy", "description": "Craft 100 items"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "REACH_WATER", "time": 1785199270, "name": "Liquid water", "description": "Reach liquid water level"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "LOCATION_RAINBOWCAVE", "time": 1785466191, "name": "Rainbow caves", "description": "Discover the rainbow caves"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_FLOWERSPREADER", "time": 1785616077, "name": "Flowers on hostile planet", "description": "Craft your first flower spreader"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_OREEXCTRACTOR", "time": 1785617126, "name": "Automation", "description": "Craft your first ore extractor"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "REACH_MOSS", "time": 1785628601, "name": "Greenery", "description": "Reach moss level"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "REACH_HERBS", "time": 1785643914, "name": "It's growing", "description": "Reach herbs level"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_LAUNCHPAD", "time": 1785644291, "name": "Are we leaving?", "description": "Craft your first launch platform"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "FOUND_ZEOLITE", "time": 1785646064, "name": "The White Rare Ore", "description": "Find Zeolite"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "LOCATION_SHROOMRIVER", "time": 1785646437, "name": "Mushrooms river", "description": "Discover the mushroom river"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_DNA", "time": 1785711658, "name": "Genetic Engineer", "description": "Craft your first DNA Manipulator"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_AUTOCRAFTER", "time": 1785714227, "name": "The factory must grow", "description": "Build an autocrafter"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_TREESPREADER", "time": 1785715156, "name": "Jungle", "description": "Craft your first tree spreader"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "REACH_INSECTS", "time": 1785728547, "name": "Vivarium", "description": "Reach insects level"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_FARM", "time": 1785973242, "name": "Farming on Mars", "description": "Create your first outside farm"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "TOKENS_TOTAL_100", "time": 1785973573, "name": "Space smuggler", "description": "Gain a total of 100 Terra Tokens"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "TOKENS_TOTAL_1000", "time": 1786160876, "name": "Space pirate", "description": "Gain a total of 1000 Terra Tokens"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "EVENT_METEORHIT", "time": 1786202700, "name": "Not the face!", "description": "Get hit by an asteroid"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "LOCATION_CENOTE", "time": 1786234152, "name": "The Cenote", "description": "Discover the cenote biome"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_COOKIE", "time": 1786316343, "name": "Cookie factory", "description": "Bake a cookie"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "TOKENS_TOTAL_10000", "time": 1786404459, "name": "Space trader", "description": "Gain a total of 10000 Terra Tokens"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFTED_TOTAL_1000", "time": 1786404474, "name": "Unstoppable", "description": "Craft 1000 items"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "FOUND_FUSIONCELL", "time": 1786420370, "name": "Fusion Energy", "description": ""}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_PORTAL", "time": 1786830944, "name": "Distant Wrecks", "description": "Craft a portal generator"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_ANIMALSHELTER", "time": 1786858254, "name": "Space zoo", "description": "Craft an animal shelter"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "LOCATION_DOOR", "time": 1787104876, "name": "A Door ?", "description": ""}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "TOKENS_TOTAL_100000", "time": 1787284514, "name": "Space magnate", "description": "Gain a total of 100000 Terra Tokens"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_BIODOME", "time": 1788376755, "name": "Biomass", "description": "Craft your first biodome"}
+{"player": "76561198030973890", "app_id": 1284190, "achievement": "CRAFT_TRADEPLATFORM", "time": 1788652391, "name": "Space Trading", "description": "Build a space trading rocket"}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "Arrived", "time": 1789276914, "name": "I Have Arrived!", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "FirstDeath", "time": 1789277752, "name": "The First of Many", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "BuildHouse", "time": 1789965059, "name": "The Homesteader", "description": "Build a house."}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "Boss1Eikthyr", "time": 1790278985, "name": "Eikthyr", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "SoloBoss", "time": 1790278986, "name": "Lone Wolf", "description": "Kill a boss all by yourself."}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "Boss2Elder", "time": 1790290199, "name": "The Elder", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "Boss3Bonemass", "time": 1790290199, "name": "Bonemass", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "Boss4Moder", "time": 1790290199, "name": "Moder", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "Boss5Yagluth", "time": 1790290199, "name": "Yagluth", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "DeathByTree", "time": 1790290199, "name": "Accidents Happen", "description": ""}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "BuildVillage", "time": 1790291481, "name": "The Architect", "description": "Build a village."}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "GrindBuild", "time": 1790985541, "name": "The Builder", "description": "Build 500 pieces."}
+{"player": "76561198030973890", "app_id": 892970, "achievement": "GrindForager", "time": 1791243689, "name": "The Forager", "description": "Pick 250 berries and 250 mushrooms."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "WelcomeToTheWild", "time": 1792185999, "name": "Welcome to the Wild", "description": "Complete the tutorial."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "HandyHelper", "time": 1792186509, "name": "Handy Helper", "description": "Use your first tool."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "SayCheese", "time": 1792206602, "name": "Say Cheese!", "description": "Photograph your first animal."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ProfessionalDriver", "time": 1792207225, "name": "Professional Driver", "description": ""}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "BackOnTrack", "time": 1792207257, "name": "Back on Track", "description": "Recover from a rollover."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "DirtBaptism", "time": 1792207975, "name": "Dirt Baptism", "description": "Complete your first trail."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "SmoothRide", "time": 1792207975, "name": "Smooth Ride", "description": "Complete a trail without taking any damage."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "UnderTheWater", "time": 1792208266, "name": "Under the Water", "description": ""}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "BackToTheCabin", "time": 1792209165, "name": "Back to the Cabin", "description": "Fast travel to an unlocked cabin."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "GettingBetter", "time": 1792209448, "name": "Getting Better", "description": "Purchase your first upgrade."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "FirstAid", "time": 1792210229, "name": "First Aid", "description": "Recover your first vehicle."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "AHandfulOfPebbles", "time": 1792210229, "name": "A Handful of Pebbles", "description": "Collect 100 pebbles."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ScenicRoute", "time": 1792210556, "name": "Scenic Route", "description": "Reach a scenic viewpoint."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "NewStyle", "time": 1792212255, "name": "New Style", "description": "Equip your first cosmetic."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Explorer", "time": 1792247816, "name": "Explorer", "description": "Discover 20 points of interest."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "MakingMemories", "time": 1792248881, "name": "Making Memories", "description": "Take 20 photos."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "NewHorizons", "time": 1792248950, "name": "New Horizons", "description": "Find the exit from an area."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "AllDressedUp", "time": 1792295098, "name": "All Dressed Up", "description": "Equip at least 5 cosmetics at the same time."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "EnjoyTheJourney", "time": 1792300527, "name": "Enjoy the Journey", "description": "Drive 20 km in Low Range."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "SoundOfTheNature", "time": 1792300527, "name": "Sound of Nature", "description": "Drive 10 km without listening to music."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "CloseCall", "time": 1792353300, "name": "Close Call", "description": "Pull your fully submerged vehicle out of the water using the winch."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ShinyRock", "time": 1792354756, "name": "Shiny Rock", "description": "Extract your first meteorite."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "NoisyNeighbor", "time": 1792361513, "name": "Noisy Neighbor", "description": "Scare 20 different animals."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "GoldenHour", "time": 1792366847, "name": "Golden Hour", "description": "Witness a sunset."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "OffTheBeatenPath", "time": 1792465479, "name": "Off the Beaten Path", "description": "Drive 50 km off-road."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Collector", "time": 1792465593, "name": "Collector", "description": "Unlock 6 vehicles."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "NightWalker", "time": 1792465896, "name": "Night Walker", "description": "Drive 20 km at night."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "MasterMechanic", "time": 1792468125, "name": "Master Mechanic", "description": "Fully upgrade a vehicle."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Totaled", "time": 1792468125, "name": "Jalopy", "description": "Destroy your vehicle."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "TakingFlight", "time": 1792547339, "name": "Taking Flight", "description": ""}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "RareEncounter", "time": 1792548972, "name": "Rare Encounter", "description": "Photograph a rare animal."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "SoundtrackToTheJourney", "time": 1792550253, "name": "Soundtrack to the Journey", "description": "Drive 10 km without stopping the music."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "MorningDrive", "time": 1792618540, "name": "Morning Drive", "description": "Witness a sunrise."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ManySmallSteps", "time": 1792619658, "name": "Many Small Steps...", "description": "Drive 100 km."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "CloseEncounter", "time": 1792622927, "name": "Close Encounter", "description": "Photograph a mammal from less than 10 meters away."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ASackOfPebbles", "time": 1792634448, "name": "A Sack of Pebbles", "description": "Collect 1,000 pebbles."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "StormChaser", "time": 1792641798, "name": "Storm Chaser", "description": "Drive 20 km in the rain."}
+{"player": "76561198030973890", "app_id": 550320, "achievement": "ACH_COMPLETE_GROUP2", "time": 1792715660, "name": "grocery-getter", "description": "complete all group 2 seasons"}
+{"player": "76561198030973890", "app_id": 550320, "achievement": "ACH_FOG", "time": 1792791495, "name": "where is the stage?", "description": "finish a stage during fog"}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "UnderTheStars", "time": 1792946378, "name": "Under the Stars", "description": ""}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "GetOutOfMySwamp", "time": 1793026827, "name": "Get Out of My Swamp", "description": "Drive 10 km through mud."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "NightWatcher", "time": 1793071583, "name": "Night Watcher", "description": "Photograph a nocturnal animal."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "TreasureHunter", "time": 1793143081, "name": "Treasure Hunter", "description": "Open 50 crates."}
+{"player": "76561198030973890", "app_id": 550320, "achievement": "ACH_BICYCLE", "time": 1793300514, "name": "bicycle race", "description": "drive on 2 wheels for 3 seconds"}
+{"player": "76561198030973890", "app_id": 550320, "achievement": "ACH_DAILY", "time": 1793301169, "name": "in like a lamb, out like a lion", "description": "complete a daily event"}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Snowcat", "time": 1793316134, "name": "Snowcat", "description": "Drive 20 km on snow."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "WishUponAStar", "time": 1793399500, "name": "Wish Upon a Star", "description": "Spot a falling meteorite."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "StarCollector", "time": 1793401383, "name": "Star Collector", "description": "Collect 20 meteorites."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "AMountainOfPebbles", "time": 1793420044, "name": "A Mountain of Pebbles", "description": "Collect 2,000 pebbles."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "WetSocks", "time": 1793479751, "name": "Wet Socks", "description": "Drive 2 km through water."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "TheTwelveLabours", "time": 1793487467, "name": "The Twelve Labours", "description": "Complete 12 trails."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "CanadianPassport", "time": 1793571202, "name": "Canadian Passport", "description": "Complete everything in Canada."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "MakeALongJourney", "time": 1793593084, "name": "...Make a Long Journey", "description": "Drive 300 km."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "NobodyLeftBehind", "time": 1793594219, "name": "Nobody Left Behind", "description": "Tow another vehicle for 1,000 meters."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ProblemSolver", "time": 1793594477, "name": "Problem Solver", "description": "Perform 10 recoveries."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "HeldByAThread", "time": 1793595373, "name": "Held by a Thread", "description": ""}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "SandSurfer", "time": 1793652248, "name": "Sand Surfer", "description": "Drive 20 km on sand."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "LawOfTheLand", "time": 1793653651, "name": "Law of the Land", "description": ""}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "ATaleComeTrue", "time": 1793659880, "name": "A Tale Come True", "description": "Photograph a legendary animal."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "WildlifeEnthusiast", "time": 1795473491, "name": "Wildlife Enthusiast", "description": "Photograph 20 animals."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "AlgerianPassport", "time": 1797378210, "name": "Algerian Passport", "description": "Complete everything in Algeria."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "AGiftFromTheStars", "time": 1797447549, "name": "A Gift from the Stars", "description": "Collect a meteorite within 5 minutes of its impact."}
+{"player": "76561198030973890", "app_id": 2052040, "achievement": "RubberFanatic", "time": 1797539777, "name": "Rubber Fanatic", "description": "Use every dry compound in a single race"}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "FleetOwner", "time": 1797540113, "name": "Fleet Owner", "description": "Unlock 18 vehicles."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Birdwatcher", "time": 1797568465, "name": "Birdwatcher", "description": "Photograph at least 5 bird species."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Naturalist", "time": 1797569724, "name": "Naturalist", "description": "Complete a region's wildlife compendium."}
+{"player": "76561198030973890", "app_id": 2929250, "achievement": "Odysseus", "time": 1797800863, "name": "Odysseus", "description": "Drive for 1 hour without going near a cabin."}

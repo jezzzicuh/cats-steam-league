@@ -1,0 +1,13 @@
+# Secrets
+.env
+
+# Personal notes, the plan, and raw test output. Never published.
+private/
+
+.venv/
+__pycache__/
+.pytest_cache/
+.DS_Store
+
+# Rebuilt from data/ every night, so git never needs it.
+site/data.json

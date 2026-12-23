@@ -1,0 +1,48 @@
+# Steam Achievement League
+
+A leaderboard page for a few friends competing on Steam achievements. This repo will be
+public, so nothing personal goes in it. The full plan and handoff are in `private/`
+(git-ignored): read `private/HANDOFF.md`, then `private/PLAN.md`.
+
+Work one phase at a time and stop at each "Done when". Prefer plain, commented Python.
+Do not commit or push unless asked.
+
+## Commands
+
+    .venv/bin/python src/collect.py                     # collect; add --full to scan every game
+    .venv/bin/python src/score.py                       # score data/ into site/data.json
+    /usr/bin/python3 -m http.server 8097 --directory site   # see the page at localhost:8097
+    .venv/bin/python -m pytest -q                       # run the tests
+    .venv/bin/python tools/check_public.py              # run before every push
+    .venv/bin/python tools/phase0.py --set-key          # save the Steam key, hidden input
+    .venv/bin/python tools/phase0.py --profile <link>   # run the API test
+
+## Scoring rules (draft until the group locks them)
+
+Numbers live in `config/league.json`; voted-out games go in `config/exclusions.json` as
+`{"app_id": 1, "name": "...", "reason": "..."}`. Times are America/Los_Angeles.
+
+- **The Grind:** count of unlocks, max 50 per game per player (the earliest 50).
+- **The Connoisseur:** sum of rarity points for a player's best 25 unlocks (best 10 for a
+  month). Points = `log2(100 / global_percent)`, with a floor of 0.5%. The 50 cap does not apply.
+- **The Finisher:** one point per milestone (25, 50, 75, 100% of a game's achievements, rounded up)
+  whose reaching unlock was in the season. Games need at least 10 achievements.
+- **One season title per person:** repeatedly award the title with the biggest percentage lead among
+  the titles and players left. Standings still show the real leaders. Months have no such limit.
+- **Badges:** Go to Bed, Commitment Issues, Allegedly Working, Touch Grass. One per person, given out
+  the same way as titles, and a title winner can hold one too. Limits are under `badges` in `config/league.json`;
+  each rule is a small function in `src/score.py`. Work and late-night hours use the player's own `timezone`.
+- Rarity is frozen once per season per achievement, for the whole group. Missing rarity
+  scores 0 and is retried.
+- Ties share the title. Excluded games count for nothing.
+
+The build uses 2026 as a rehearsal season. 2027 is the real one.
+
+## Never do
+
+- Never commit, print or publish the API key. It travels in the URL and `requests` puts URLs
+  in its errors, so strip it from every log and exception.
+- Never call Steam from the browser.
+- Never rewrite or delete recorded unlocks without asking.
+- Never publish real names, in files or in commits. Display names only.
+- Never commit `data/`, `site/data.json` or `config/players.json` until every player in them has agreed.

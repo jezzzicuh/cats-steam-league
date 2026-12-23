@@ -1,0 +1,29 @@
+{
+  "timezone": "America/Los_Angeles",
+  "current_season": "2026",
+  "seasons": {
+    "2026": {"start": "2026-01-01", "end": "2026-12-31"},
+    "2027": {"start": "2027-01-01", "end": "2027-12-31"}
+  },
+  "locked": false,
+  "full_scan_every_days": 7,
+  "scoring": {
+    "grind_max_per_game": 50,
+    "connoisseur_best_season": 25,
+    "connoisseur_best_month": 10,
+    "rarity_floor_percent": 0.5,
+    "finisher_milestones": [25, 50, 75, 100],
+    "finisher_min_achievements": 10
+  },
+  "badges": {
+    "night_end_hour": 5,
+    "night_min_unlocks": 25,
+    "min_achievements": 10,
+    "commitment_wait_days": 14,
+    "commitment_min_games": 5,
+    "work_start_hour": 9,
+    "work_end_hour": 17,
+    "work_min_unlocks": 25,
+    "grass_min_unlocks": 10
+  }
+}

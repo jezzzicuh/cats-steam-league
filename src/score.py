@@ -1,0 +1,413 @@
+"""Turns the facts in data/ into scores for the page. Never talks to Steam.
+
+    .venv/bin/python src/score.py                 score the current season
+    .venv/bin/python src/score.py --season 2027   score another one
+
+Everything is worked out from scratch each time, so changing a rule in
+config/league.json and running this again is all it takes. Writes site/data.json.
+"""
+
+import argparse
+import json
+import math
+import sys
+from collections import Counter
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+from collect import read_json, read_lines, season_ranges, write_json
+
+ROOT = Path(__file__).resolve().parent.parent
+TITLES = ["grind", "connoisseur", "finisher"]
+DAY = 24 * 60 * 60
+WEEK = 7 * DAY
+
+
+# --- The three titles ------------------------------------------------------
+# An unlock is {"time", "app_id", "percent", ...}. A milestone is {"time", "app_id", ...}.
+
+
+def rarity_points(percent, floor):
+    """Each halving of the unlock rate is worth one more point. Unknown rarity scores 0."""
+    if percent is None:
+        return 0.0
+    return math.log2(100 / max(percent, floor))
+
+
+def grind(unlocks, max_per_game):
+    """Count unlocks, but only the first so many in any one game."""
+    per_game = Counter(unlock["app_id"] for unlock in unlocks)
+    return sum(min(count, max_per_game) for count in per_game.values())
+
+
+def connoisseur(unlocks, best, floor):
+    """Add up the rarest unlocks, to one decimal place. That rounded number is the score."""
+    points = sorted((rarity_points(u["percent"], floor) for u in unlocks), reverse=True)
+    return math.floor(sum(points[:best]) * 10 + 0.5) / 10
+
+
+def score(unlocks, milestones, rules, best):
+    return {
+        "grind": grind(unlocks, rules["grind_max_per_game"]),
+        "connoisseur": connoisseur(unlocks, best, rules["rarity_floor_percent"]),
+        "finisher": len(milestones),
+    }
+
+
+# --- The four badges -------------------------------------------------------
+# Each returns (value, tiebreak), or None if the player doesn't qualify. Higher is better.
+# "games" is lifetime progress: {app ID: {"unlocked", "total", "first"}}.
+
+
+def go_to_bed(unlocks, games, rules, now, zone):
+    """Percentage of unlocks earned after midnight, on the player's own clock."""
+    if len(unlocks) < rules["night_min_unlocks"]:
+        return None
+    late = sum(
+        datetime.fromtimestamp(unlock["time"], zone).hour < rules["night_end_hour"] for unlock in unlocks
+    )
+    return late / len(unlocks) * 100, late
+
+
+def commitment(unlocks, games, rules, now, zone):
+    """Percentage of this season's new games that never got a second unlock."""
+    first_this_season = {}
+    for unlock in unlocks:  # oldest first
+        first_this_season.setdefault(unlock["app_id"], unlock["time"])
+    new = [
+        games[app_id]
+        for app_id, first in first_this_season.items()
+        if app_id in games
+        and games[app_id]["first"] == first  # so nothing was unlocked in an earlier year
+        and games[app_id]["total"] >= rules["min_achievements"]
+        and first <= now - rules["commitment_wait_days"] * DAY
+    ]
+    if len(new) < rules["commitment_min_games"]:
+        return None
+    dropped = sum(game["unlocked"] == 1 for game in new)
+    return dropped / len(new) * 100, dropped
+
+
+def working(unlocks, games, rules, now, zone):
+    """Percentage of unlocks earned in office hours, on the player's own clock."""
+    if len(unlocks) < rules["work_min_unlocks"]:
+        return None
+    times = [datetime.fromtimestamp(unlock["time"], zone) for unlock in unlocks]
+    at_work = sum(
+        t.weekday() < 5 and rules["work_start_hour"] <= t.hour < rules["work_end_hour"] for t in times
+    )
+    return at_work / len(unlocks) * 100, at_work
+
+
+def touch_grass(unlocks, games, rules, now, zone):
+    """Longest gap between two unlocks, in whole days. The tiebreak is when it ended."""
+    if len(unlocks) < max(2, rules["grass_min_unlocks"]):
+        return None
+    times = [unlock["time"] for unlock in unlocks]
+    return max(((after - before) // DAY, after) for before, after in zip(times, times[1:]))
+
+
+BADGES = {
+    "go_to_bed": go_to_bed,
+    "commitment": commitment,
+    "working": working,
+    "touch_grass": touch_grass,
+}
+
+
+# --- Winners ---------------------------------------------------------------
+# Titles and badges are given out the same way. Both use {name: (value, tiebreak)}.
+# Titles have no tiebreak, so theirs is always 0.
+
+
+def rank(results):
+    """Return [(rank, name, value, tiebreak)], best first. Equal results share a rank."""
+    scored = sorted(
+        ((result, name) for name, result in results.items() if result and result[0] > 0),
+        key=lambda row: row[0],
+        reverse=True,
+    )
+    rows = []
+    for place, (result, name) in enumerate(scored, 1):
+        shared = rows and rows[-1][2:] == result
+        rows.append((rows[-1][0] if shared else place, name, *result))
+    return rows
+
+
+def lead_ratio(ranking):
+    """How decisive the lead is: 1.5 means 50% ahead of second place. A tie is 1."""
+    return ranking[0][2] / ranking[1][2] if len(ranking) > 1 else math.inf
+
+
+def give_out(prizes):
+    """Give out the prizes, at most one per person. Takes {prize: {name: (value, tiebreak)}}.
+
+    The most decisive lead is awarded first. That prize and its winners are then set
+    aside, and the rest is worked out again among whoever is left.
+    """
+    awarded = {prize: [] for prize in prizes}
+    waiting, taken = list(prizes), set()
+    while waiting:
+        rankings = {
+            prize: rank({n: r for n, r in prizes[prize].items() if n not in taken})
+            for prize in waiting
+        }
+        open_prizes = [prize for prize in waiting if rankings[prize]]
+        if not open_prizes:
+            break
+        # On an equal lead, max() keeps the first, so the listed order decides.
+        prize = max(open_prizes, key=lambda p: lead_ratio(rankings[p]))
+        awarded[prize] = [name for place, name, *_ in rankings[prize] if place == 1]
+        waiting.remove(prize)
+        taken.update(awarded[prize])
+    return awarded
+
+
+def title_results(scores):
+    return {title: {name: (s[title], 0) for name, s in scores.items()} for title in TITLES}
+
+
+def leaders(scores, title):
+    """Return everyone with the top score. Nobody leads with 0."""
+    return [row[1] for row in rank(title_results(scores)[title]) if row[0] == 1]
+
+
+def season_titles(scores):
+    return give_out(title_results(scores))
+
+
+def card(results, winners):
+    """What a title or badge card shows: the top 3, or up to 5 when a tie makes it longer."""
+    ranking = rank(results)
+    top = [row for row in ranking if row[0] <= 3]
+    shown = top[:5]
+    # Only big ties can push a winner out of the top rows. Show them anyway.
+    shown += [row for row in ranking if row[1] in winners and row not in shown]
+    winning_rank = min((row[0] for row in ranking if row[1] in winners), default=0)
+    return {
+        "rows": [dict(zip(("rank", "name", "value", "tiebreak"), row)) for row in shown],
+        "more_tied": len([row for row in top if row not in shown]),
+        "winners": winners,
+        # Everyone above the winner already has another title or badge.
+        "passed_over": [row[1] for row in ranking if row[0] < winning_rank],
+    }
+
+
+# --- Putting the season together -------------------------------------------
+
+
+def month_starts(start, end, zone):
+    """Return [(label, first second, first second of the next month)] for the season."""
+    months = []
+    day = datetime.fromtimestamp(start, zone)
+    while day.timestamp() < end:
+        year, month = (day.year + 1, 1) if day.month == 12 else (day.year, day.month + 1)
+        following = datetime(year, month, 1, tzinfo=zone)
+        last = min(following.timestamp(), end)
+        months.append((day.strftime("%Y-%m"), day.timestamp(), last))
+        day = following
+    return months
+
+
+def build(league, players, exclusions, unlocks, milestones, rarity, games, state, season, progress):
+    """Return everything the page needs, as one dictionary."""
+    rules = league["scoring"]
+    zone = ZoneInfo(league["timezone"])
+    start, end = season_ranges(league)[season]
+    updated = state.get("last_run", 0)
+    now = max(start, min(updated, end - 1))
+    excluded = {game["app_id"] for game in exclusions}
+    percents = {(r["app_id"], r["achievement"]): r["percent"] for r in rarity if r["season"] == season}
+
+    def counts(row):
+        return start <= row["time"] < end and row["app_id"] not in excluded
+
+    def during(rows, first, last):
+        return [row for row in rows if first <= row["time"] < last]
+
+    # Gather each player's facts for this season, oldest first.
+    facts = {}
+    for player in players:
+        steam_id = player["steam_id"]
+        mine = [
+            {**u, "percent": percents.get((u["app_id"], u["achievement"]))}
+            for u in unlocks
+            if u["player"] == steam_id and counts(u)
+        ]
+        reached = [
+            m
+            for m in milestones
+            if m["player"] == steam_id
+            and counts(m)
+            and m["percent"] in rules["finisher_milestones"]
+            and m["total"] >= rules["finisher_min_achievements"]
+        ]
+        by_time = lambda row: row["time"]
+        facts[player["name"]] = (sorted(mine, key=by_time), sorted(reached, key=by_time))
+
+    def scores_between(first, last, best):
+        return {
+            name: score(during(mine, first, last), during(reached, first, last), rules, best)
+            for name, (mine, reached) in facts.items()
+        }
+
+    # Badge results. Someone who opted out of a badge is left out of it completely.
+    badge_results = {badge: {} for badge in BADGES}
+    for player in players:
+        own_zone = ZoneInfo(player.get("timezone", league["timezone"]))
+        mine = facts[player["name"]][0]
+        lifetime = {int(a): g for a, g in progress.get(player["steam_id"], {}).items()}
+        for badge, measure in BADGES.items():
+            if badge not in player.get("badge_opt_outs", []):
+                result = measure(mine, lifetime, league["badges"], now, own_zone)
+                badge_results[badge][player["name"]] = result
+    holders = give_out(badge_results)
+
+    best_season = rules["connoisseur_best_season"]
+    totals = scores_between(start, end, best_season)
+
+    months = []
+    for label, first, last in month_starts(start, end, zone):
+        if first > now:
+            break
+        scores = scores_between(first, last, rules["connoisseur_best_month"])
+        months.append(
+            {
+                "month": label,
+                "finished": last <= updated,
+                "scores": scores,
+                "winners": {title: leaders(scores, title) for title in TITLES},
+            }
+        )
+
+    # The race chart: everyone's running total, once a week and at the latest update.
+    weeks = list(range(int(start) + WEEK, int(now), WEEK)) + [int(now) + 1]
+    race = {name: {title: [] for title in TITLES} for name in facts}
+    for week in weeks:
+        for name, scores in scores_between(start, week, best_season).items():
+            for title in TITLES:
+                race[name][title].append(scores[title])
+
+    def game_name(app_id):
+        return games.get(str(app_id), f"Game {app_id}")
+
+    def unlock_for_page(unlock):
+        return {
+            "time": unlock["time"],
+            "game": game_name(unlock["app_id"]),
+            "name": unlock["name"],
+            "description": unlock["description"],
+            "percent": unlock["percent"],
+        }
+
+    pages = []
+    for player in players:
+        name = player["name"]
+        mine, reached = facts[name]
+        info = state["players"].get(player["steam_id"], {})
+        known = [u for u in mine if u["percent"] is not None]
+        per_game = Counter(u["app_id"] for u in mine)
+        pages.append(
+            {
+                "name": name,
+                "updating": info.get("status") == "ok",
+                "last_success": info.get("last_success"),
+                "scores": totals[name],
+                "race": race[name],
+                "unlock_count": len(mine),
+                "game_count": len(per_game),
+                "finished_count": sum(m["percent"] == 100 for m in reached),
+                "recent": [unlock_for_page(u) for u in reversed(mine[-20:])],
+                "rarest": [
+                    unlock_for_page(u) for u in sorted(known, key=lambda u: u["percent"])[:5]
+                ],
+                "top_games": [
+                    {"game": game_name(app_id), "unlocks": count}
+                    for app_id, count in per_game.most_common(8)
+                ],
+                "milestones": [
+                    {"time": m["time"], "game": game_name(m["app_id"]), "percent": m["percent"]}
+                    for m in reversed(reached)
+                ],
+            }
+        )
+
+    titles, awarded = title_results(totals), season_titles(totals)
+    first = {title: leaders(totals, title) for title in TITLES}
+    if league["locked"]:
+        phase = "final"
+    else:
+        phase = "open" if updated >= start else "not started"
+
+    return {
+        "season": season,
+        "phase": phase,
+        "start": int(start),
+        "end": int(end),
+        "updated": updated,
+        "rules": rules,
+        "badge_rules": league["badges"],
+        "excluded": [{"game": game["name"], "reason": game["reason"]} for game in exclusions],
+        "leaders": first,
+        "titles": {title: card(titles[title], awarded[title]) for title in TITLES},
+        "triple_threats": [n for n in totals if all(n in first[title] for title in TITLES)],
+        "badges": {badge: card(badge_results[badge], holders[badge]) for badge in BADGES},
+        "months": months,
+        "race_times": weeks,
+        "players": pages,
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Score a season.")
+    parser.add_argument("--season", help="defaults to current_season in config/league.json")
+    args = parser.parse_args()
+
+    config, data = ROOT / "config", ROOT / "data"
+    league = read_json(config / "league.json", None)
+    players = read_json(config / "players.json", None)
+    if not league or not players:
+        sys.exit("config/league.json and config/players.json are both needed.")
+    season = args.season or league["current_season"]
+    if season not in league["seasons"]:
+        sys.exit(f"There is no season {season} in config/league.json.")
+    if len({player["name"] for player in players}) != len(players):
+        sys.exit("Two players have the same display name in config/players.json.")
+
+    for player in players:
+        unknown = set(player.get("badge_opt_outs", [])) - set(BADGES)
+        if unknown:
+            sys.exit(f"{player['name']} opts out of unknown badges {unknown}. Use {list(BADGES)}.")
+
+    result = build(
+        league,
+        players,
+        read_json(config / "exclusions.json", []),
+        read_lines(data / "unlocks.jsonl"),
+        read_lines(data / "milestones.jsonl"),
+        read_lines(data / "rarity.jsonl"),
+        read_json(data / "games.json", {}),
+        read_json(data / "state.json", {"players": {}}),
+        season,
+        read_json(data / "progress.json", {}),
+    )
+    (ROOT / "site").mkdir(exist_ok=True)
+    write_json(ROOT / "site" / "data.json", result)
+
+    print(f"{season:<18}{'Grind':>8}{'Connoisseur':>13}{'Finisher':>10}")
+    for player in sorted(result["players"], key=lambda p: -p["scores"]["grind"]):
+        s = player["scores"]
+        note = "" if player["updating"] else "  (not updating)"
+        print(f"{player['name']:<18}{s['grind']:>8}{s['connoisseur']:>13}{s['finisher']:>10}{note}")
+    for title in TITLES:
+        ahead = " & ".join(result["leaders"][title]) or "nobody"
+        home = " & ".join(result["titles"][title]["winners"]) or "nobody"
+        print(f"{title.title()}: led by {ahead}, would go to {home}")
+    for badge, shown in result["badges"].items():
+        rows = ", ".join(f"{r['name']} {r['value']:.4g}" for r in shown["rows"]) or "nobody qualifies"
+        print(f"{badge}: held by {' & '.join(shown['winners']) or 'nobody'} ({rows})")
+
+
+if __name__ == "__main__":
+    main()

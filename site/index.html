@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="robots" content="noindex">
+<title>Achievement League</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="band hero">
+  <p id="season">Achievement League</p>
+  <h1 id="headline">Loading the scores</h1>
+  <p id="updated"></p>
+  <p id="stale" role="status" hidden></p>
+  <div class="titles" id="titles"></div>
+  <p id="one-each">You can win one title. If you lead more than one, you get the one you lead by the most.</p>
+  <section id="badge-section" hidden>
+    <h2>Badges</h2>
+    <p>Less prestigious. More personal.</p>
+    <div class="badges" id="badges"></div>
+  </section>
+</header>
+
+<main id="main" hidden>
+  <section class="band">
+    <h2>The season race</h2>
+    <p id="race-note"></p>
+    <div class="tabs" id="race-tabs"></div>
+    <div id="chart">
+      <svg role="img" aria-label="Line chart of each player's score so far. The standings table below has the totals."></svg>
+      <div id="tip" hidden></div>
+    </div>
+    <p class="empty" id="race-empty" hidden></p>
+  </section>
+
+  <section class="band soft" id="full-standings">
+    <h2>Standings</h2>
+    <p>Pick a column to sort by it, or a player to see their page.</p>
+    <table id="standings"></table>
+  </section>
+
+  <section class="band">
+    <div class="two">
+      <div><h2>Latest unlocks</h2><p>Tap one to see what it was for. Hidden in case of spoilers.</p><ul class="log" id="feed"></ul></div>
+      <div><h2>Month by month</h2><p>Every month is its own fresh contest.</p><table id="months"></table></div>
+    </div>
+  </section>
+
+  <section class="band soft" id="player">
+    <h2>Player pages</h2>
+    <div class="tabs" id="player-tabs"></div>
+    <p class="warn" id="player-status" hidden></p>
+    <div class="facts" id="facts"></div>
+    <div class="two">
+      <div><h3>Recent unlocks</h3><ul class="log" id="recent"></ul></div>
+      <div>
+        <h3>Rarest unlocks</h3><ul class="log" id="rarest"></ul>
+        <h3>Most unlocks by game</h3><div id="games"></div>
+        <h3>Milestones</h3><ul class="log" id="milestones"></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <h2>How you win</h2>
+    <div class="rules" id="rules"></div>
+    <div id="excluded"></div>
+  </section>
+</main>
+<footer class="band soft">All dates are Pacific time. A fan project, not affiliated with Valve or Steam.</footer>
+<script src="app.js"></script>
+</body>
+</html>
