@@ -77,6 +77,7 @@ const BADGES = [
 
 let data;
 let openBadge = "";
+let openSlot = "";
 let raceTitle = TITLES[0].id;
 let sortTitle = TITLES[0].id;
 let shownPlayer = 0;
@@ -146,6 +147,7 @@ function drawTop() {
   $("titles").innerHTML = TITLES.map(titleCard).join("");
   $("badge-section").hidden = false;
   drawBadges();
+  drawSlots();
 }
 
 // Points to the season before or after this one.
@@ -234,6 +236,87 @@ function scalloped(badge) {
 // The open badge's details take the even numbers, to land right under its row.
 const place = (index, extra) =>
   `style="--wide:${Math.floor(index / 3) * 2 + extra};--slim:${Math.floor(index / 2) * 2 + extra}"`;
+
+// --- Extra slots ------------------------------------------------------------
+
+const extras = () => (data.extras ? data.extras.shown : []);
+const winners = (extra) => [...new Set(extra.entries.flatMap((entry) => entry.who))];
+
+function drawSlots() {
+  $("slots").hidden = !data.extras;
+  if (!data.extras) return;
+  const waiting = unseen().map((extra) => extra.name);
+  const slots = Array.from({ length: data.extras.slots }, (_, i) => {
+    const extra = extras()[i];
+    if (!extra || waiting.includes(extra.name)) return '<div class="slot">???</div>';
+    return `<button class="slot open" data-slot="${i}" aria-expanded="${String(i) === openSlot}">${scalloped(extra)}<span>${safe(extra.name)}</span></button>`;
+  });
+  const extra = extras()[openSlot];
+  let detail = "";
+  if (extra && !waiting.includes(extra.name)) {
+    const rows = extra.entries.map((entry) => `<li><span class="right">${shortDay(entry.time)}</span><b>${safe(list(entry.who))}</b><br><small>${safe(entry.text)}</small></li>`);
+    const nobody = isFinal() ? "Nobody found this one." : "Nobody yet.";
+    detail = `<div class="slot-detail"><h3>${safe(extra.name)}</h3><p>${safe(extra.line)}</p><p>${safe(extra.rule)}${extra.closed && !isFinal() ? " <b>Closed for the season.</b>" : ""}</p><ul class="log">${rows.join("") || `<li>${nobody}</li>`}</ul>${rows.length ? `<button data-replay="${openSlot}">Replay the reveal</button>` : ""}</div>`;
+  }
+  $("slots").innerHTML = slots.join("") + detail;
+}
+
+// Each browser remembers which reveals it has played. If it can't, the slots are just open.
+const seenKey = () => `seen-${data.season}`;
+let justSeen = [];
+function unseen() {
+  try {
+    const seen = JSON.parse(localStorage.getItem(seenKey())) || [];
+    localStorage.setItem(seenKey(), JSON.stringify(seen));
+    return extras().filter((extra) => extra.entries.length && ![...seen, ...justSeen].includes(extra.name));
+  } catch {
+    return [];
+  }
+}
+function markSeen(name) {
+  justSeen.push(name);
+  try {
+    const seen = JSON.parse(localStorage.getItem(seenKey())) || [];
+    localStorage.setItem(seenKey(), JSON.stringify([...new Set([...seen, name])]));
+  } catch { /* It plays again next time. */ }
+}
+
+let queue = [];
+let finished; // the timer that swaps Skip for Close
+function playReveal() {
+  const extra = queue[0];
+  const dialog = $("reveal");
+  const names = winners(extra);
+  $("reveal-icon").innerHTML = scalloped(extra);
+  $("reveal-name").textContent = extra.name;
+  $("reveal-line").textContent = extra.line;
+  $("reveal-who").textContent = names.length > 4 ? `${names.length} players found it` : `Found by ${list(names)}`;
+  dialog.classList.remove("done", "playing");
+  if (!dialog.open) dialog.showModal();
+  void dialog.offsetWidth; // so the animation starts over
+  dialog.classList.add("playing");
+  $("reveal-button").textContent = "Skip";
+  clearTimeout(finished);
+  finished = setTimeout(endReveal, 2600);
+}
+function endReveal() {
+  clearTimeout(finished);
+  $("reveal").classList.add("done");
+  $("reveal-button").textContent = queue.length > 1 ? "Next" : "Close";
+}
+$("reveal-button").addEventListener("click", () => {
+  if (!$("reveal").classList.contains("done")) return endReveal();
+  markSeen(queue.shift().name);
+  if (queue.length) playReveal();
+  else $("reveal").close();
+});
+$("reveal").addEventListener("close", () => {
+  // Escape closes everything that was waiting.
+  clearTimeout(finished);
+  queue.forEach((extra) => markSeen(extra.name));
+  queue = [];
+  drawSlots();
+});
 
 function drawBadges() {
   const limits = data.badge_rules;
@@ -485,6 +568,15 @@ function onButton(id, action) {
   });
 }
 
+onButton("slots", ({ slot, replay }) => {
+  if (replay) {
+    queue = [extras()[replay]];
+    playReveal();
+  } else {
+    openSlot = slot === openSlot ? "" : slot;
+    drawSlots();
+  }
+});
 onButton("badges", ({ badge }) => { openBadge = badge === openBadge ? "" : badge; drawBadges(); });
 $("titles").addEventListener("click", (event) => {
   const button = event.target.closest("button");
@@ -544,6 +636,8 @@ function begin(scores) {
   drawPlayer();
   drawRules();
   new ResizeObserver(() => { hideTip(); drawChart(); }).observe(svg);
+  queue = unseen();
+  if (queue.length) playReveal();
 }
 
 start();

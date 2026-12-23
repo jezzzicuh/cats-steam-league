@@ -88,6 +88,45 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #badge-detail .top li, #badge-detail .top li.first { font-size: 17px; }
 #badge-detail small { display: block; color: #6b5d52; font-weight: 400; font-size: 14px; }
 
+/* Extra slots, kept small */
+.slots { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 12px; }
+.slot { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 4px 8px; border: 2px dashed #21110a88; border-radius: 12px; font-weight: 700; font-size: 15px; line-height: 1.2; letter-spacing: 2px; }
+.slot.open { background: #fff8f2; color: #21160e; border: 0; letter-spacing: 0; text-align: left; }
+.slot.open svg { width: 36px; height: 36px; flex: none; }
+.slot[aria-expanded=true] { box-shadow: 0 0 0 3px #21110a; }
+.slot.open:focus-visible { outline-color: #21110a; outline-offset: 4px; }
+.slot-detail { grid-column: 1 / -1; background: #fff8f2; color: #21160e; border-radius: 14px; padding: 16px 18px; }
+.slot-detail > * { max-width: 68ch; }
+.slot-detail .log { margin-bottom: 8px; max-height: 320px; overflow: auto; }
+.slot-detail .log li { border-color: #ecd9ca; }
+.slot-detail small, .slot-detail .right { color: #6b5d52; }
+.slot-detail button { text-decoration: underline; text-underline-offset: 4px; font-weight: 500; padding: 0; }
+
+#reveal { border: 0; padding: 28px 24px 20px; width: min(420px, calc(100vw - 32px)); background: #fff8f2; color: #21160e; border-radius: 22px; text-align: center; overflow: hidden; }
+#reveal::backdrop { background: #000c; }
+.flip { width: 150px; height: 150px; margin: 0 auto 18px; position: relative; transform-style: preserve-3d; }
+.flip div { position: absolute; inset: 0; backface-visibility: hidden; }
+.front { display: grid; place-items: center; border-radius: 26px; background: #21110a; color: #fff; font-size: 40px; font-weight: 800; letter-spacing: 4px; }
+.back { transform: rotateY(180deg); }
+.back svg { width: 100%; height: 100%; }
+#reveal-line { color: #6b5d52; }
+#reveal-who { font-weight: 700; font-size: 19px; margin-top: 12px; overflow-wrap: anywhere; }
+#reveal button { margin-top: 18px; padding: 6px 26px; border-radius: 99px; background: #21110a; color: #fff; font-weight: 700; }
+#reveal button:focus-visible { outline-color: #257de0; }
+.playing .flip { animation: shake 1s .3s, flip .8s 1.3s ease-in-out forwards; }
+.playing .found { animation: appear .5s 2s backwards; }
+.done .flip { animation: none; transform: rotateY(180deg); }
+.done .found { animation: none; }
+@keyframes shake { 0%, 100% { transform: rotate(0); } 15%, 45%, 75% { transform: rotate(-9deg) scale(1.04); } 30%, 60%, 90% { transform: rotate(9deg) scale(1.04); } }
+@keyframes flip { to { transform: rotateY(180deg); } }
+@keyframes appear { from { opacity: 0; transform: translateY(10px); } }
+@keyframes fade { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .playing .flip, .done .flip { animation: none; transform: rotateY(180deg); }
+  .playing .found { animation: none; }
+  #reveal.playing { animation: fade .6s; }
+}
+
 /* Buttons that switch a view */
 .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0; }
 .tabs button { border: 2px solid var(--line); border-radius: 99px; padding: 6px 16px; font-weight: 500; display: flex; gap: 8px; align-items: center; }
@@ -154,6 +193,9 @@ footer { color: var(--dim); font-size: 15px; }
   .badge .holder { font-size: 17px; }
   .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .badge, #badge-detail { order: var(--slim); }
+  .slots { gap: 8px; }
+  .slot { padding: 4px; }
+  .slot.open { flex-direction: column; gap: 2px; font-size: 13px; text-align: center; padding: 6px 4px; }
   .two, .rules { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -22,6 +22,7 @@
     <h2>Badges</h2>
     <p>Less prestigious. More personal.</p>
     <div class="badges" id="badges"></div>
+    <div class="slots" id="slots" hidden></div>
   </section>
 </header>
 
@@ -72,6 +73,15 @@
   </section>
 </main>
 <footer class="band soft">All dates are Pacific time. A fan project, not affiliated with Valve or Steam.</footer>
+<dialog id="reveal" aria-labelledby="reveal-name">
+  <div class="flip" aria-hidden="true"><div class="front">???</div><div class="back" id="reveal-icon"></div></div>
+  <div class="found">
+    <h2 id="reveal-name"></h2>
+    <p id="reveal-line"></p>
+    <p id="reveal-who"></p>
+  </div>
+  <button id="reveal-button">Skip</button>
+</dialog>
 <script src="app.js"></script>
 </body>
 </html>

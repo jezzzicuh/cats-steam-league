@@ -18,6 +18,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from collect import read_json, read_lines, season_ranges, write_json
+from extras import gather, run_extras
 
 ROOT = Path(__file__).resolve().parent.parent
 TITLES = ["grind", "connoisseur", "finisher"]
@@ -469,7 +470,20 @@ def main():
     site = ROOT / "site"
     site.mkdir(exist_ok=True)
 
+    stored = read_json(data / "extras.json", {})
+
+    def add_extras(page):
+        """Fill the page's extra slots, if the season has any. What's shown is saved in data/."""
+        slots = league["seasons"][page["season"]].get("extra_slots", 0)
+        if slots:
+            shown = stored.get(page["season"], [])
+            asked = gather(league, players, *facts, page["season"], progress, shown)
+            stored[page["season"]] = run_extras(asked, slots)
+            page["extras"] = {"slots": slots, "shown": stored[page["season"]]}
+            write_json(data / "extras.json", stored)
+
     result = build(league, players, *facts, season, progress)
+    add_extras(result)
     result["current"] = season
     result["earlier"] = [
         {"season": s, "preseason": league["seasons"][s].get("preseason", False)} for s in earlier
@@ -477,6 +491,7 @@ def main():
     write_json(site / "data.json", result)
     for name in earlier:
         old = build(league, players, *facts, name, progress)
+        add_extras(old)
         write_json(site / f"data-{name}.json", {**old, "current": season, "earlier": []})
         print(f"{name} is {old['phase']}, on its own page")
 

@@ -40,6 +40,22 @@ jobs:
           STEAM_API_KEY: ${{ secrets.STEAM_API_KEY }}
           FULL: ${{ inputs.full && '--full' || '' }}
         run: python src/collect.py $FULL
+      # Extra badges come from a private repo, read with a key that can do nothing else.
+      # Its folder is outside this one, so it can't be saved or published by accident.
+      - name: Get extras
+        env:
+          EXTRAS_KEY: ${{ secrets.EXTRAS_KEY }}
+        run: |
+          if [ -z "$EXTRAS_KEY" ]; then echo "No extras."; exit 0; fi
+          echo "EXTRAS_DIR=$RUNNER_TEMP/extras" >> "$GITHUB_ENV"
+          {
+            umask 077
+            printf '%s\n' "$EXTRAS_KEY" > "$RUNNER_TEMP/extras-key"
+            echo "github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl" > "$RUNNER_TEMP/extras-host"
+            GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/extras-key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/extras-host" \
+              git clone --quiet --depth 1 git@github.com:jezzzicuh/league-secrets.git "$RUNNER_TEMP/extras"
+          } > /dev/null 2>&1 || echo "extras failed"
+          rm -f "$RUNNER_TEMP/extras-key"
       - name: Score
         run: python src/score.py
       - name: Check nothing private is included

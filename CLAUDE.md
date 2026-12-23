@@ -35,6 +35,9 @@ Numbers live in `config/league.json`; voted-out games go in `config/exclusions.j
   each rule is a small function in `src/score.py`. Work and late-night hours use the player's own `timezone`.
 - **Rarity tiers:** Legendary 1% or less, Epic 5%, Rare 10% (`rarity_tiers`). The three newest Legendary
   unlocks from the last week are announced at the top of the feed.
+- **Extra slots:** a season with `extra_slots` shows that many "???" slots. `src/extras.py` asks a separate private
+  program what to put in them, and saves what's shown in `data/extras.json`. Never write anything about what
+  hasn't been shown yet in this repo, its commit messages or its logs.
 - Rarity is frozen once per season per achievement, for the whole group. Missing rarity
   scores 0 and is retried.
 - Ties share the title. Excluded games count for nothing.
