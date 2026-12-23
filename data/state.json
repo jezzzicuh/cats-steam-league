@@ -1,5 +1,5 @@
 {
- "last_run": 1798005147,
+ "last_run": 1798005436,
  "players": {
   "76561197961483643": {
    "failed_games": [],
@@ -193,7 +193,7 @@
     "99900": 169
    },
    "last_full_scan": 1798001145,
-   "last_success": 1798005147,
+   "last_success": 1798005436,
    "problem": null,
    "status": "ok"
   },
@@ -460,7 +460,7 @@
     "99900": 173
    },
    "last_full_scan": 1798001145,
-   "last_success": 1798005147,
+   "last_success": 1798005436,
    "problem": null,
    "status": "ok"
   },
@@ -715,14 +715,17 @@
     "975370": 5545
    },
    "last_full_scan": 1798001145,
-   "last_success": 1798005147,
+   "last_success": 1798005436,
    "problem": null,
    "status": "ok"
   },
   "76561198007280824": {
+   "failed_games": [],
    "games": {},
-   "problem": "playtime is hidden",
-   "status": "not updating"
+   "last_full_scan": 1798005436,
+   "last_success": 1798005436,
+   "problem": null,
+   "status": "ok"
   },
   "76561198014586669": {
    "failed_games": [],
@@ -943,7 +946,7 @@
     "998740": 31
    },
    "last_full_scan": 1798001145,
-   "last_success": 1798005147,
+   "last_success": 1798005436,
    "problem": null,
    "status": "ok"
   },
@@ -1107,7 +1110,7 @@
     "993090": 1217
    },
    "last_full_scan": 1798001145,
-   "last_success": 1798005147,
+   "last_success": 1798005436,
    "problem": null,
    "status": "ok"
   }
