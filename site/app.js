@@ -232,7 +232,7 @@ function drawChart() {
   const until = Math.min(data.end, Math.max(last, data.start + 28 * DAY));
 
   const width = svg.clientWidth, height = svg.clientHeight;
-  const left = 38, right = 134, above = 12, below = 28;
+  const left = 38, right = 146, above = 12, below = 28;
   const max = top * 1.05;
   const step = [1, 2, 5, 10, 20, 25, 50, 100, 200, 500].find((s) => max / s <= 6) || 1000;
   const x = (time) => left + ((time - data.start) / (until - data.start)) * (width - left - right);
@@ -269,7 +269,7 @@ function drawChart() {
   }
   const edge = x(last);
   for (const end of ends) {
-    const name = end.p.name.length > 14 ? end.p.name.slice(0, 13) + "…" : end.p.name;
+    const name = end.p.name.length > 16 ? end.p.name.slice(0, 15) + "…" : end.p.name;
     out += `<circle cx="${edge}" cy="${end.y}" r="4.5" fill="${end.p.color}" stroke="var(--bg)" stroke-width="2"/><path d="M${edge + 6} ${end.y}L${edge + 15} ${end.label}" stroke="${end.p.color}" stroke-width="1.5"/><text class="end" x="${edge + 19}" y="${end.label + 5}">${safe(name)}</text>`;
   }
   svg.innerHTML = out + `<line id="hair" stroke="var(--dim)" y1="${above}" y2="${height - below}" visibility="hidden"/>`;
@@ -366,7 +366,7 @@ function drawPlayer() {
   $("player-status").hidden = p.updating;
   $("player-status").textContent = p.last_success
     ? `New unlocks aren’t coming through since ${shortDay(p.last_success)}. Everything recorded before then still counts.`
-    : "Steam isn’t sharing this player’s achievements yet. In Steam’s privacy settings, “Game details” needs to be Public.";
+    : "Steam isn’t sharing this player’s achievements yet. In Steam’s privacy settings, “Game details” needs to be Public and “Always keep my total playtime private” needs to be unticked.";
 
   const facts = [
     [p.unlock_count, "unlocks"],
