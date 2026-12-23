@@ -18,7 +18,7 @@ def repo(tmp_path):
     subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
     for folder in ("config", "data", "site", "private"):
         (tmp_path / folder).mkdir()
-    (tmp_path / ".gitignore").write_text("private/\n.env\nsite/data.json\n")
+    (tmp_path / ".gitignore").write_text("private/\n.env\nsite/data*.json\n")
     (tmp_path / "config/players.json").write_text(json.dumps([{"steam_id": ANN, "name": "Ann"}]))
     (tmp_path / "data/unlocks.jsonl").write_text(json.dumps({"player": ANN}) + "\n")
     (tmp_path / "private/notes.md").write_text("Realname SECRETKEY")
@@ -36,6 +36,7 @@ def test_a_clean_repo_passes(repo):
 @pytest.mark.parametrize("name, text, expected", [
     ("docs.md", "key=SECRETKEY", "docs.md contains the Steam key"),
     ("site/data.json", "SECRETKEY", "site/data.json contains the Steam key"),
+    ("site/data-2026.json", ANN, "site/data-2026.json contains a Steam ID"),
     ("site/data.json", ANN, "site/data.json contains a Steam ID"),
     ("docs.md", "ask realname", "docs.md contains line 1 of private/never-publish.txt"),
     (".env.backup", "x", ".env.backup must never be published"),

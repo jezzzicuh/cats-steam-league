@@ -1,13 +1,14 @@
 """Turns the facts in data/ into scores for the page. Never talks to Steam.
 
-    .venv/bin/python src/score.py                 score the current season
-    .venv/bin/python src/score.py --season 2027   score another one
+    .venv/bin/python src/score.py
+
+It picks the season by date, so a new one takes over on its first day.
 
 Everything is worked out from scratch each time, so changing a rule in
-config/league.json and running this again is all it takes. Writes site/data.json.
+config/league.json and running this again is all it takes. Writes site/data.json for the
+current season, and site/data-2026.json and so on for the ones before it.
 """
 
-import argparse
 import json
 import math
 import sys
@@ -194,6 +195,27 @@ def card(results, winners):
     }
 
 
+# --- Which season ----------------------------------------------------------
+
+
+def pick_seasons(league, updated):
+    """Return (current season, [earlier seasons, newest first]) at the time of the last update."""
+    ranges = season_ranges(league)
+    order = sorted(ranges, key=lambda name: ranges[name][0])
+    started = [name for name in order if ranges[name][0] <= updated] or order[:1]
+    return started[-1], started[-2::-1]
+
+
+def next_opening(league, season):
+    """Return the season after this one, or None if it isn't in the config."""
+    ranges = season_ranges(league)
+    later = [name for name in ranges if ranges[name][0] > ranges[season][0]]
+    if not later:
+        return None
+    name = min(later, key=lambda n: ranges[n][0])
+    return {"season": name, "start": int(ranges[name][0])}
+
+
 # --- Putting the season together -------------------------------------------
 
 
@@ -257,7 +279,14 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
     for player in players:
         own_zone = ZoneInfo(player.get("timezone", league["timezone"]))
         mine = facts[player["name"]][0]
-        lifetime = {int(a): g for a, g in progress.get(player["steam_id"], {}).items()}
+        # Progress is always today's, so take off anything unlocked after the season ended.
+        later = Counter(
+            u["app_id"] for u in unlocks if u["player"] == player["steam_id"] and u["time"] >= end
+        )
+        lifetime = {
+            int(a): {**g, "unlocked": g["unlocked"] - later[int(a)]}
+            for a, g in progress.get(player["steam_id"], {}).items()
+        }
         for badge, measure in BADGES.items():
             if badge not in player.get("badge_opt_outs", []):
                 result = measure(mine, lifetime, league["badges"], now, own_zone)
@@ -335,7 +364,8 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
 
     titles, awarded = title_results(totals), season_titles(totals)
     first = {title: leaders(totals, title) for title in TITLES}
-    if league["locked"]:
+    # Offline play can reach Steam late, so results wait a few days before they are final.
+    if league["locked"] or updated >= end + league["late_days"] * DAY:
         phase = "final"
     else:
         phase = "open" if updated >= start else "not started"
@@ -343,6 +373,9 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
     return {
         "season": season,
         "phase": phase,
+        "preseason": league["seasons"][season].get("preseason", False),
+        "final_on": int(end + league["late_days"] * DAY),
+        "next": next_opening(league, season),
         "start": int(start),
         "end": int(end),
         "updated": updated,
@@ -360,18 +393,11 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Score a season.")
-    parser.add_argument("--season", help="defaults to current_season in config/league.json")
-    args = parser.parse_args()
-
     config, data = ROOT / "config", ROOT / "data"
     league = read_json(config / "league.json", None)
     players = read_json(config / "players.json", None)
     if not league or not players:
         sys.exit("config/league.json and config/players.json are both needed.")
-    season = args.season or league["current_season"]
-    if season not in league["seasons"]:
-        sys.exit(f"There is no season {season} in config/league.json.")
     if len({player["name"] for player in players}) != len(players):
         sys.exit("Two players have the same display name in config/players.json.")
 
@@ -380,20 +406,29 @@ def main():
         if unknown:
             sys.exit(f"{player['name']} opts out of unknown badges {unknown}. Use {list(BADGES)}.")
 
-    result = build(
-        league,
-        players,
+    facts = [
         read_json(config / "exclusions.json", []),
         read_lines(data / "unlocks.jsonl"),
         read_lines(data / "milestones.jsonl"),
         read_lines(data / "rarity.jsonl"),
         read_json(data / "games.json", {}),
         read_json(data / "state.json", {"players": {}}),
-        season,
-        read_json(data / "progress.json", {}),
-    )
-    (ROOT / "site").mkdir(exist_ok=True)
-    write_json(ROOT / "site" / "data.json", result)
+    ]
+    progress = read_json(data / "progress.json", {})
+    season, earlier = pick_seasons(league, facts[-1].get("last_run", 0))
+    site = ROOT / "site"
+    site.mkdir(exist_ok=True)
+
+    result = build(league, players, *facts, season, progress)
+    result["current"] = season
+    result["earlier"] = [
+        {"season": s, "preseason": league["seasons"][s].get("preseason", False)} for s in earlier
+    ]
+    write_json(site / "data.json", result)
+    for name in earlier:
+        old = build(league, players, *facts, name, progress)
+        write_json(site / f"data-{name}.json", {**old, "current": season, "earlier": []})
+        print(f"{name} is {old['phase']}, on its own page")
 
     print(f"{season:<18}{'Grind':>8}{'Connoisseur':>13}{'Finisher':>10}")
     for player in sorted(result["players"], key=lambda p: -p["scores"]["grind"]):

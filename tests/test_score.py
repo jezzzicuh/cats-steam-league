@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
-from score import build, card, give_out, leaders, rarity_points, season_titles, title_results
+from score import build, card, give_out, leaders, pick_seasons, rarity_points, season_titles, title_results
 
 LEAGUE = json.loads((Path(__file__).parent.parent / "config" / "league.json").read_text())
 # Fixed here, so tuning the real config doesn't break the tests.
@@ -24,7 +24,9 @@ LEAGUE["badges"] = {
     "commitment_min_games": 5, "work_start_hour": 9, "work_end_hour": 17,
     "work_min_unlocks": 25, "grass_min_unlocks": 10,
 }
-LEAGUE["locked"] = False
+LEAGUE["locked"], LEAGUE["late_days"] = False, 7
+LEAGUE["seasons"] = {"2026": {"start": "2026-01-01", "end": "2026-12-31", "preseason": True},
+                     "2027": {"start": "2027-01-01", "end": "2027-12-31"}}
 
 
 def at(*parts):
@@ -255,8 +257,9 @@ def test_a_big_tie_stops_at_five_rows_but_never_hides_the_winner():
 def test_phases(league, monkeypatch):
     assert league.result(now=at(2026, 12, 31))["phase"] == "not started"
     assert league.result(now=at(2027, 1, 1))["phase"] == "open"
-    # Late unlocks can still arrive after the last day, so only locking makes it final.
-    assert league.result(now=at(2028, 1, 2))["phase"] == "open"
+    # Late unlocks can still arrive for a week after the last day.
+    assert league.result(now=at(2028, 1, 8) - 1)["phase"] == "open"
+    assert league.result(now=at(2028, 1, 8))["phase"] == "final"
     monkeypatch.setitem(LEAGUE, "locked", True)
     assert league.result()["phase"] == "final"
 
@@ -380,3 +383,33 @@ def test_a_title_winner_can_also_hold_a_badge(league):
     result = league.result()
     assert result["titles"]["grind"]["winners"] == ["Ann"]
     assert result["badges"]["working"]["winners"] == ["Ann"]
+
+
+# --- Changing seasons ---
+
+
+def test_the_new_season_takes_over_at_midnight_pacific():
+    assert pick_seasons(LEAGUE, 0) == ("2026", [])
+    assert pick_seasons(LEAGUE, at(2027, 1, 1) - 1) == ("2026", [])
+    assert pick_seasons(LEAGUE, at(2027, 1, 1)) == ("2027", ["2026"])
+    assert pick_seasons(LEAGUE, at(2029, 1, 1)) == ("2027", ["2026"])
+
+
+def test_everyone_starts_from_zero_and_the_old_season_keeps_its_scores(league):
+    league.unlock("Ann", 12, when=at(2026, 12, 31, 23, 59))
+    league.milestone("Ann", 25, when=at(2026, 12, 31, 23, 59))
+    now = at(2027, 1, 1, 2)
+    new, old = league.result(now=now), league.result(now=now, season="2026")
+    assert new["players"][0]["scores"] == {"grind": 0, "connoisseur": 0, "finisher": 0}
+    assert new["players"][0]["unlock_count"] == 0 and new["next"] is None
+    assert old["players"][0]["scores"]["grind"] == 12 and old["preseason"]
+    assert old["next"]["season"] == "2027" and len(old["months"]) == 12
+
+
+def test_later_unlocks_do_not_change_an_old_seasons_badges(league):
+    for app_id in range(1, 6):
+        league.game("Ann", app_id, 1, 20, first=at(2026, 6, 1))
+    before = league.badge("commitment", season="2026", now=at(2026, 12, 31))["rows"]
+    league.unlock("Ann", app_id=1, when=at(2027, 2, 1))
+    league.progress["Ann"]["1"]["unlocked"] = 2
+    assert league.badge("commitment", season="2026", now=at(2027, 3, 1))["rows"] == before

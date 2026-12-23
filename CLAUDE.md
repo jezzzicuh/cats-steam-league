@@ -36,7 +36,9 @@ Numbers live in `config/league.json`; voted-out games go in `config/exclusions.j
   scores 0 and is retried.
 - Ties share the title. Excluded games count for nothing.
 
-The build uses 2026 as a rehearsal season. 2027 is the real one.
+2026 is the preseason; 2027 is the first real season. Seasons are in `config/league.json` and change by date:
+a new one takes over the main page on its first day, and earlier ones move to `?season=2026`. A season is
+final `late_days` after it ends (or when `locked` is true, which also stops collecting).
 
 ## Never do
 

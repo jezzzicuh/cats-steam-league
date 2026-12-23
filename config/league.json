@@ -1,10 +1,10 @@
 {
   "timezone": "America/Los_Angeles",
-  "current_season": "2026",
   "seasons": {
-    "2026": {"start": "2026-01-01", "end": "2026-12-31"},
+    "2026": {"start": "2026-01-01", "end": "2026-12-31", "preseason": true},
     "2027": {"start": "2027-01-01", "end": "2027-12-31"}
   },
+  "late_days": 7,
   "locked": false,
   "full_scan_every_days": 7,
   "scoring": {

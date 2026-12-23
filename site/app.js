@@ -1,4 +1,4 @@
-// Draws the page from data.json. All scoring happens in src/score.py, not here.
+// Draws the page from data.json, or from data-2026.json for ?season=2026. All scoring happens in src/score.py, not here.
 "use strict";
 
 const ZONE = "America/Los_Angeles";
@@ -88,29 +88,33 @@ const ranked = (title) => [...data.players].sort((a, b) => b.scores[title] - a.s
 const dot = (p) => `<i class="dot" style="background:${p.color}"></i>`;
 const nameTag = (name) => `<span class="name">${dot(player(name))}<span>${safe(name)}</span></span>`;
 const isFinal = () => data.phase === "final";
-const opening = () => inZone(data.start, { month: "long", day: "numeric" });
+const longDay = (time) => inZone(time, { month: "long", day: "numeric" });
+const opening = () => longDay(data.start);
+const seasonName = () => `${data.season}${data.preseason ? " preseason" : ""}`;
 
 // --- Top of the page --------------------------------------------------------
 
 function drawTop() {
-  $("season").textContent = `Achievement League ${data.season}`;
-  document.title = `Achievement League ${data.season}`;
+  $("season").textContent = `Achievement League ${seasonName()}`;
+  document.title = `Achievement League ${seasonName()}`;
 
   const ahead = [...new Set(TITLES.flatMap((t) => data.leaders[t.id]))];
   let headline;
   if (data.phase === "not started") headline = `The ${data.season} season opens ${opening()}`;
   else if (!ahead.length) headline = `The ${data.season} race is wide open`;
-  else if (isFinal()) headline = `The ${data.season} titles are settled`;
+  else if (isFinal()) headline = `The ${seasonName()} titles are settled`;
   else if (ahead.length === 1) headline = `${ahead[0]} leads every race`;
   else if (ahead.length <= 3) headline = `${list(ahead)} are out in front`;
   else headline = "It’s crowded at the top";
   $("headline").textContent = headline;
 
-  if (data.updated) {
+  if (isFinal()) $("updated").textContent = "These results are final.";
+  else if (data.updated) {
     $("updated").textContent = "Last updated " + inZone(data.updated, {
       month: "long", day: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short",
     });
   }
+  drawNotice();
   // A locked season is meant to stop updating, so it never counts as stale.
   const age = Date.now() / 1000 - data.updated;
   if (!isFinal() && !data.snapshot && age > STALE_AFTER) {
@@ -123,6 +127,23 @@ function drawTop() {
   $("titles").innerHTML = TITLES.map(titleCard).join("");
   $("badge-section").hidden = false;
   drawBadges();
+}
+
+// Points to the season before or after this one.
+function drawNotice() {
+  const notices = [];
+  if (data.current && data.current !== data.season) {
+    if (!isFinal()) notices.push(`The season is over. Results are final on ${longDay(data.final_on)}, once late unlocks are in.`);
+    notices.push(`<a href="./">Go to the ${safe(data.current)} season</a>`);
+  } else if (data.next) {
+    const what = data.preseason ? "This is the preseason. " : "";
+    notices.push(`${what}The ${safe(data.next.season)} season opens ${longDay(data.next.start)}, and everyone starts from zero.`);
+  }
+  for (const old of data.earlier || []) {
+    notices.push(`<a href="?season=${encodeURIComponent(old.season)}">See the ${safe(old.season)}${old.preseason ? " preseason" : ""} results</a>`);
+  }
+  $("notice").innerHTML = notices.join("<br>");
+  $("notice").hidden = !notices.length;
 }
 
 // The top 3, or a little more when there are ties. "note" adds small print under a name.
@@ -174,7 +195,7 @@ function titleCard(title) {
   if (isFinal()) {
     const won = card.winners;
     champion = won.length
-      ? `<p class="big">${safe(list(won))}</p><p class="champion">${data.season} Champion${won.length > 1 ? "s" : ""}</p>`
+      ? `<p class="big">${safe(list(won))}</p><p class="champion">${data.season} ${data.preseason ? "Preseason " : ""}Champion${won.length > 1 ? "s" : ""}</p>`
       : '<p class="big">No champion</p>';
   }
   const rows = topRows(card, (value) => show(value, title.id), isFinal() ? "" : "On track");
@@ -321,7 +342,7 @@ function drawRace() {
 // --- Standings and months ---------------------------------------------------
 
 function statusNote(p) {
-  if (p.updating) return "";
+  if (p.updating || isFinal()) return "";
   return p.last_success ? `Not updating since ${shortDay(p.last_success)}` : "Waiting for Steam settings";
 }
 
@@ -375,7 +396,7 @@ function drawPlayer() {
   const p = data.players[shownPlayer];
   $("player-tabs").innerHTML = data.players.map((q, i) => `<button data-player="${i}" aria-pressed="${i === shownPlayer}">${dot(q)}${safe(q.name)}</button>`).join("");
 
-  $("player-status").hidden = p.updating;
+  $("player-status").hidden = p.updating || isFinal();
   $("player-status").textContent = p.last_success
     ? `New unlocks aren’t coming through since ${shortDay(p.last_success)}. Everything recorded before then still counts.`
     : "Steam isn’t sharing this player’s achievements yet. In Steam’s privacy settings, “Game details” needs to be Public.";
@@ -453,10 +474,13 @@ async function start() {
   // The preview for friends carries its scores inside the page.
   const inside = $("scores");
   if (inside) return begin(JSON.parse(inside.textContent));
+  const asked = (new URLSearchParams(location.search).get("season") || "").match(/^\d{4}$/);
   let scores;
   try {
     // "no-cache" asks the server for a newer copy each visit.
-    const reply = await fetch("data.json", { cache: "no-cache" });
+    let reply = await fetch(asked ? `data-${asked}.json` : "data.json", { cache: "no-cache" });
+    // Only earlier seasons have a file of their own. Anything else goes to the main page.
+    if (asked && reply.status === 404) reply = await fetch("data.json", { cache: "no-cache" });
     if (!reply.ok) throw new Error(`HTTP ${reply.status}`);
     scores = await reply.json();
   } catch (error) {

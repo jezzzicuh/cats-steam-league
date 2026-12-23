@@ -10,4 +10,4 @@ __pycache__/
 .DS_Store
 
 # Rebuilt from data/ every night, so git never needs it.
-site/data.json
+site/data*.json

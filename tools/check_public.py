@@ -29,7 +29,8 @@ def problems(root, key, words):
     """Return a list of plain sentences, one for each problem."""
     found = []
     files = {f for f in git(root, "ls-files", "-z", "--cached", "--others", "--exclude-standard")[0].split("\0") if f}
-    files = sorted(f for f in files | {"site/data.json"} if (root / f).is_file())
+    page_data = {f"site/{path.name}" for path in (root / "site").glob("data*.json")}
+    files = sorted(f for f in files | page_data if (root / f).is_file())
     patterns = [re.compile(rf"\b{re.escape(word)}\b", re.IGNORECASE) for word in words]
 
     for name in files:
@@ -42,7 +43,7 @@ def problems(root, key, words):
         if ids and not name.startswith(HAS_STEAM_IDS):
             found.append(f"{name} contains a Steam ID")
         # Game text in data/ can hold any name by chance, so words are only checked elsewhere.
-        if not name.startswith(("data/", "site/data.json")):
+        if not name.startswith(("data/", "site/data")):
             for number, pattern in enumerate(patterns, 1):
                 if pattern.search(text):
                     found.append(f"{name} contains line {number} of private/never-publish.txt")
