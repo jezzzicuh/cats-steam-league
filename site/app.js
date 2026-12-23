@@ -366,7 +366,7 @@ function drawPlayer() {
   $("player-status").hidden = p.updating;
   $("player-status").textContent = p.last_success
     ? `New unlocks aren’t coming through since ${shortDay(p.last_success)}. Everything recorded before then still counts.`
-    : "Steam isn’t sharing this player’s achievements yet. In Steam’s privacy settings, “Game details” needs to be Public and “Always keep my total playtime private” needs to be unticked.";
+    : "Steam isn’t sharing this player’s achievements yet. In Steam’s privacy settings, “Game details” needs to be Public.";
 
   const facts = [
     [p.unlock_count, "unlocks"],

@@ -163,9 +163,29 @@ def test_hidden_achievements_stop_early_then_recover(steam, tmp_path):
     assert len(names(tmp_path)) == 49
 
 
-def test_hidden_playtime_is_reported(steam, tmp_path):
+def test_hidden_playtime_scans_everything_but_keeps_unplayed_games_private(steam, tmp_path):
     steam.games["1"] = {10: 0, 20: 0}
-    assert run(steam, tmp_path)["1"]["problem"] == "playtime is hidden"
+    steam.lists["1", 20] = [ach("x"), ach("y")]
+    state = run(steam, tmp_path)["1"]
+    assert state["status"] == "ok" and state["games"] == {}
+    assert names(tmp_path) == ["a", "b"]
+    for file in ("games.json", "progress.json"):
+        text = (tmp_path / file).read_text()
+        assert '"10"' in text and '"20"' not in text
+    # New unlocks are found the next night, though the playtime still says 0.
+    steam.lists["1", 20][0] = ach("x", JUNE + DAY)
+    run(steam, tmp_path, now=JUNE + 2 * DAY)
+    assert sorted(steam.scanned) == [10, 20] and names(tmp_path) == ["a", "b", "x"]
+
+
+def test_showing_playtime_again_goes_back_to_quick_scans(steam, tmp_path):
+    steam.games["1"] = {10: 0, 20: 0}
+    run(steam, tmp_path)
+    steam.games["1"] = {10: 100, 20: 0}
+    run(steam, tmp_path)
+    run(steam, tmp_path)
+    assert steam.scanned == []
+    assert names(tmp_path) == ["a", "b"]
 
 
 def test_rejected_key_stops_everything(steam, tmp_path):

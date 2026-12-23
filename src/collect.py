@@ -155,16 +155,17 @@ class Collector:
 
     def collect_player(self, steam_id, info, full):
         games = self.games_played(steam_id)
-        for app_id, game in games.items():
-            if game.get("name"):
-                self.names[str(app_id)] = game["name"]
+        # With playtime hidden, nothing says which games changed, so scan the whole library
+        # every time. Only games with an unlock are written down, because the library also
+        # holds games that were never played, and those are nobody's business.
+        hidden = bool(games) and not any(game.get("playtime_forever") for game in games.values())
 
         # A full scan once a week catches offline play that reached Steam late.
         due = self.now - info.get("last_full_scan", 0) >= (
             self.league["full_scan_every_days"] * DAY - DAY // 2
         )
         # Someone with no progress recorded yet needs every game looked at once.
-        full = full or due or steam_id not in self.progress
+        full = full or due or hidden or steam_id not in self.progress
         saved = info["games"]
         to_scan = [
             app_id
@@ -193,10 +194,15 @@ class Collector:
                 failed.append(app_id)
                 saved.pop(str(app_id), None)  # forget the playtime, so it's tried again
                 continue
+            if hidden and not any(item.get("achieved") for item in result):
+                continue
+            if games[app_id].get("name"):
+                self.names[str(app_id)] = games[app_id]["name"]
             self.record(steam_id, app_id, result, new_unlocks, new_milestones)
             if result:
                 self.progress.setdefault(steam_id, {})[str(app_id)] = lifetime_progress(result)
-            saved[str(app_id)] = games[app_id]["playtime_forever"]
+            if not hidden:
+                saved[str(app_id)] = games[app_id]["playtime_forever"]
 
         # Save the facts before the playtimes. If this stops halfway, the next run
         # scans the same games again, and duplicates are skipped.
@@ -220,7 +226,10 @@ class Collector:
         )
 
     def games_played(self, steam_id):
-        """Return {app ID: game} for played games, without the ones Steam calls limited."""
+        """Return {app ID: game} for played games, without the ones Steam calls limited.
+
+        If the player hides their playtime, that's every game they own.
+        """
         owned = self.steam.owned_games(steam_id)
         everything = self.steam.owned_games(steam_id, skip_junk=False)
         recent = self.steam.recent_games(steam_id)
@@ -231,9 +240,7 @@ class Collector:
             for app_id, game in {**owned, **borrowed}.items()
             if game.get("playtime_forever", 0) > 0
         }
-        if owned and not played:
-            raise NotPublic("playtime is hidden")
-        return played
+        return played or owned
 
     def scan(self, steam_id, app_id):
         """Return the achievements, or the error, so one bad game can't stop the rest."""
