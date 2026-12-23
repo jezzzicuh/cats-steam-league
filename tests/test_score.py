@@ -7,7 +7,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pytest
-from score import build, card, give_out, leaders, pick_seasons, rarity_points, season_titles, title_results
+from score import build, card, leaders, pick_seasons, rarity_points, rarity_tier, season_titles, title_results
 
 LEAGUE = json.loads((Path(__file__).parent.parent / "config" / "league.json").read_text())
 # Fixed here, so tuning the real config doesn't break the tests.
@@ -22,8 +22,9 @@ LEAGUE["scoring"] = {
 LEAGUE["badges"] = {
     "night_end_hour": 5, "night_min_unlocks": 25, "min_achievements": 10, "commitment_wait_days": 14,
     "commitment_min_games": 5, "work_start_hour": 9, "work_end_hour": 17,
-    "work_min_unlocks": 25, "grass_min_unlocks": 10,
+    "work_min_unlocks": 25, "grass_min_unlocks": 10, "crew_max_percent": 1,
 }
+LEAGUE["rarity_tiers"] = {"legendary": 1, "epic": 5, "rare": 10}
 LEAGUE["locked"], LEAGUE["late_days"] = False, 7
 LEAGUE["seasons"] = {"2026": {"start": "2026-01-01", "end": "2026-12-31", "preseason": True},
                      "2027": {"start": "2027-01-01", "end": "2027-12-31"}}
@@ -373,9 +374,62 @@ def test_opting_out_removes_a_player_from_that_badge_only(league):
     assert badges["touch_grass"]["winners"] == ["Ann"]
 
 
-def test_one_badge_each_most_decisive_lead_first():
-    held = give_out({"x": {"Ann": (4, 0), "Bob": (3, 0)}, "y": {"Ann": (90, 0), "Bob": (30, 0)}})
-    assert held == {"x": ["Bob"], "y": ["Ann"]}
+def test_one_player_can_hold_several_badges(league):
+    league.unlock("Ann", 30, when=at(2027, 6, 7, 10))
+    league.unlock("Bob", 5, when=at(2027, 6, 7, 20))
+    badges = league.result()["badges"]
+    assert badges["working"]["winners"] == badges["busy_day"]["winners"] == ["Ann"]
+
+
+def test_busy_day_counts_any_24_hours_in_a_row(league):
+    league.unlock("Ann", 3, when=at(2027, 6, 7, 20))
+    league.unlock("Ann", 4, app_id=2, when=at(2027, 6, 8, 19))   # 23 hours later, so 7 together
+    league.unlock("Ann", 2, when=at(2027, 6, 8, 20))              # exactly 24 hours: the first 3 drop off
+    row = league.badge("busy_day")["rows"][0]
+    assert (row["value"], row["tiebreak"]) == (7, at(2027, 6, 8, 19))
+
+
+def test_busy_day_ignores_the_per_game_limit_and_breaks_ties_by_recency(league):
+    league.unlock("Ann", 60, when=JUNE)
+    league.unlock("Bob", 60, when=JUNE + 86400)
+    card = league.badge("busy_day")
+    assert card["rows"][0]["value"] == 60
+    assert card["winners"] == ["Bob"]
+
+
+def test_everyone_with_a_one_percent_unlock_joins_bernies_crew(league):
+    names = ("Ann", "Bob", "Cat", "Dee", "Eve", "Fay", "Gus", "Hal")
+    for i, name in enumerate(names[:6]):
+        league.unlock(name, percent=1 - i / 10, when=JUNE + i)
+    league.unlock("Gus", percent=1.1)
+    league.unlock("Hal", percent=None)
+    card = league.badge("bernies_crew", names=names)
+    assert card["winners"] == ["Fay", "Eve", "Dee", "Cat", "Bob", "Ann"]
+    assert [row["name"] for row in card["rows"]] == card["winners"]  # all six, though cards stop at 5
+    assert card["more_tied"] == 0
+
+
+@pytest.mark.parametrize("percent, tier", [
+    (0, "legendary"), (1, "legendary"), (1.1, "epic"), (5, "epic"), (5.1, "rare"), (10, "rare"),
+    (10.1, None), (None, None),
+])
+def test_rarity_tiers(percent, tier):
+    assert rarity_tier(percent, LEAGUE["rarity_tiers"]) == tier
+
+
+def test_legendary_unlocks_are_announced_for_a_week(league):
+    league.unlock("Ann", percent=0.8, when=JUNE)
+    league.unlock("Bob", percent=3, when=JUNE)
+    assert [a["player"] for a in league.result(now=JUNE + 3600)["alerts"]] == ["Ann"]
+    assert league.result(now=JUNE + 7 * 86400)["alerts"]
+    assert league.result(now=JUNE + 7 * 86400 + 1)["alerts"] == []
+
+
+def test_only_the_three_newest_announcements_show(league):
+    for i in range(5):
+        league.unlock("Ann", percent=0.8, when=JUNE + i)
+    alerts = league.result(now=JUNE + 3600)["alerts"]
+    assert [a["time"] for a in alerts] == [JUNE + 4, JUNE + 3, JUNE + 2]
 
 
 def test_a_title_winner_can_also_hold_a_badge(league):

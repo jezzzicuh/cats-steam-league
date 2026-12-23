@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parent.parent
 TITLES = ["grind", "connoisseur", "finisher"]
 DAY = 24 * 60 * 60
 WEEK = 7 * DAY
+ALERTS_SHOWN = 3
 
 
 # --- The three titles ------------------------------------------------------
@@ -56,7 +57,7 @@ def score(unlocks, milestones, rules, best):
     }
 
 
-# --- The four badges -------------------------------------------------------
+# --- The badges ------------------------------------------------------------
 # Each returns (value, tiebreak), or None if the player doesn't qualify. Higher is better.
 # "games" is lifetime progress: {app ID: {"unlocked", "total", "first"}}.
 
@@ -109,17 +110,43 @@ def touch_grass(unlocks, games, rules, now, zone):
     return max(((after - before) // DAY, after) for before, after in zip(times, times[1:]))
 
 
+def busy_day(unlocks, games, rules, now, zone):
+    """Most unlocks within any 24 hours. The tiebreak is when that run ended."""
+    best, first = None, 0
+    for last, unlock in enumerate(unlocks):  # oldest first
+        while unlock["time"] - unlocks[first]["time"] >= DAY:
+            first += 1
+        best = max(best or (0, 0), (last - first + 1, unlock["time"]))
+    return best
+
+
+def bernies_crew(unlocks, games, rules, now, zone):
+    """How rare the player's rarest unlock is, if it's rare enough to join. Everyone who joins wins.
+
+    The value is the share of players who don't have it, so higher is rarer. The tiebreak
+    puts whoever got there first on top.
+    """
+    known = [unlock for unlock in unlocks if unlock["percent"] is not None]
+    rarest = min(known, key=lambda unlock: unlock["percent"], default=None)
+    if rarest is None or rarest["percent"] > rules["crew_max_percent"]:
+        return None
+    return round(100 - rarest["percent"], 2), -rarest["time"]
+
+
 BADGES = {
     "go_to_bed": go_to_bed,
     "commitment": commitment,
     "working": working,
     "touch_grass": touch_grass,
+    "busy_day": busy_day,
+    "bernies_crew": bernies_crew,
 }
+EVERYONE_WINS = {"bernies_crew"}  # a list to get onto, not a race
 
 
 # --- Winners ---------------------------------------------------------------
-# Titles and badges are given out the same way. Both use {name: (value, tiebreak)}.
-# Titles have no tiebreak, so theirs is always 0.
+# Titles and badges both use {name: (value, tiebreak)}. Titles have no tiebreak, so theirs
+# is always 0. A player can win one title, but can hold any number of badges.
 
 
 def rank(results):
@@ -178,6 +205,17 @@ def season_titles(scores):
     return give_out(title_results(scores))
 
 
+def badge_holders(badge, results):
+    """Return whoever is first, or everyone who qualifies if the badge works that way."""
+    return [row[1] for row in rank(results) if row[0] == 1 or badge in EVERYONE_WINS]
+
+
+def rarity_tier(percent, tiers):
+    """Return "legendary", "epic", "rare", or None for anything more common or unknown."""
+    fits = [name for name, limit in tiers.items() if percent is not None and percent <= limit]
+    return min(fits, key=tiers.get, default=None)
+
+
 def card(results, winners):
     """What a title or badge card shows: the top 3, or up to 5 when a tie makes it longer."""
     ranking = rank(results)
@@ -190,7 +228,7 @@ def card(results, winners):
         "rows": [dict(zip(("rank", "name", "value", "tiebreak"), row)) for row in shown],
         "more_tied": len([row for row in top if row not in shown]),
         "winners": winners,
-        # Everyone above the winner already has another title or badge.
+        # Everyone above the winner already has another title.
         "passed_over": [row[1] for row in ranking if row[0] < winning_rank],
     }
 
@@ -291,7 +329,7 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
             if badge not in player.get("badge_opt_outs", []):
                 result = measure(mine, lifetime, league["badges"], now, own_zone)
                 badge_results[badge][player["name"]] = result
-    holders = give_out(badge_results)
+    holders = {badge: badge_holders(badge, results) for badge, results in badge_results.items()}
 
     best_season = rules["connoisseur_best_season"]
     totals = scores_between(start, end, best_season)
@@ -328,7 +366,17 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
             "name": unlock["name"],
             "description": unlock["description"],
             "percent": unlock["percent"],
+            "tier": rarity_tier(unlock["percent"], league["rarity_tiers"]),
         }
+
+    # The newest legendary unlocks stay at the top of the feed for a week.
+    alerts = [
+        {"player": name, **unlock_for_page(unlock)}
+        for name, (mine, _) in facts.items()
+        for unlock in during(mine, now - WEEK, now + 1)
+    ]
+    alerts = [alert for alert in alerts if alert["tier"] == "legendary"]
+    alerts.sort(key=lambda alert: alert["time"], reverse=True)
 
     pages = []
     for player in players:
@@ -381,6 +429,8 @@ def build(league, players, exclusions, unlocks, milestones, rarity, games, state
         "updated": updated,
         "rules": rules,
         "badge_rules": league["badges"],
+        "tiers": league["rarity_tiers"],
+        "alerts": alerts[:ALERTS_SHOWN],
         "excluded": [{"game": game["name"], "reason": game["reason"]} for game in exclusions],
         "leaders": first,
         "titles": {title: card(titles[title], awarded[title]) for title in TITLES},

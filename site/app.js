@@ -16,7 +16,7 @@ const MEDALLIONS = {
   finisher: ["#d92b4b", '<path d="M44 30v58" stroke="#5b3417" stroke-width="7" stroke-linecap="round"/><path d="M47 33c14-7 22 7 38 0v27c-16 7-24-7-38 0z" fill="#fff"/><path d="M47 33c5-2 9-2 13-1v13c-4-1-8-1-13 1zM73 36c4 1 8 0 12-3v14c-4 2-8 3-12 2zM60 45c4 1 8 3 13 4v13c-5 0-9-3-13-4z" fill="#21160e"/>'],
 };
 
-// The four badges. "holder" is the line on the card, "row" the small print in its top 3.
+// The badges. "holder" is the line on the card, "row" the small print in its top 3.
 const BADGES = [
   {
     id: "go_to_bed", name: "Go to Bed", line: "One more run. It’s 4am.", color: "#7443c4",
@@ -53,6 +53,25 @@ const BADGES = [
     row: (row) => `back on ${shortDay(row.tiebreak)}`,
     rule: (r) => `The longest gap between two unlocks this season. It only counts once you come back. Needs ${r.grass_min_unlocks} unlocks this season. Ties go to the more recent gap.`,
     needs: (r) => `Reach ${r.grass_min_unlocks} unlocks, with a day off between two`,
+  },
+  {
+    id: "busy_day", name: "Busy Day", line: "Plans were cancelled.", color: "#c2410c",
+    icon: '<rect x="33" y="35" width="58" height="55" rx="7" fill="#fff"/><path d="M33 42a7 7 0 0 1 7-7h44a7 7 0 0 1 7 7v9H33z" fill="#21160e"/><path d="M47 29v12M77 29v12" stroke="#ffd45c" stroke-width="6" stroke-linecap="round"/><path d="M66 54 49 74h11l-4 13 19-21H63z" fill="#ffb01f" stroke="#21160e" stroke-width="2.5" stroke-linejoin="round"/>',
+    value: (v) => String(v),
+    holder: (v) => `${plural(v, "unlock")} in 24 hours`,
+    row: (row) => shortDay(row.tiebreak),
+    rule: () => "The most unlocks within any 24 hours. It can run past midnight, and there’s no limit per game. Ties go to the more recent run.",
+    needs: () => "Unlock something",
+  },
+  {
+    id: "bernies_crew", name: "Bernie’s Crew", line: "The only 1% he’d approve of.", color: "#2559b8",
+    icon: '<path d="M43 74V48c0-11 7-18 18-18s18 7 18 18v5c4-6 9-9 14-6s4 9 1 14L82 74z" fill="#8a5a35" stroke="#21160e" stroke-width="2.5" stroke-linejoin="round"/><path d="m45 53 6-6 6 6 6-6 6 6 6-6 4 4M45 64l6-6 6 6 6-6 6 6 6-6 5 5" fill="none" stroke="#fff" stroke-width="3.5" stroke-linejoin="round"/><rect x="40" y="73" width="45" height="17" rx="5" fill="#fff" stroke="#21160e" stroke-width="2.5"/><path d="M50 78v7M58 78v7M66 78v7M74 78v7" stroke="#b9a99c" stroke-width="3" stroke-linecap="round"/>',
+    // The score counts the players who don't have it, so turn it back around.
+    value: (v) => `${+(100 - v).toFixed(2)}%`,
+    holder: (v) => `Rarest unlock: ${+(100 - v).toFixed(2)}%`,
+    row: (row) => shortDay(-row.tiebreak),
+    rule: (r) => `Unlock an achievement that ${r.crew_max_percent}% or less of the game’s players on Steam have, and you’re in for the season. Everyone who does it gets the badge. The list starts with the rarest.`,
+    needs: (r) => `Unlock something ${r.crew_max_percent}% or less have`,
   },
 ];
 
@@ -157,13 +176,12 @@ function topRows(card, format, pill, note = () => "") {
 }
 
 // Explains why whoever is ahead isn't the winner.
-function passedOver(card, thing) {
+function passedOver(card) {
   const names = card.passed_over;
   if (!names.length || !card.winners.length) return "";
   const one = names.length === 1;
   const who = safe(list(names));
-  if (isFinal()) return `<p class="aside">${who} won ${one ? "another title" : "other titles"}.</p>`.replaceAll("title", thing);
-  if (thing === "badge") return `<p class="aside">${who} ${one ? "holds another badge" : "hold other badges"}.</p>`;
+  if (isFinal()) return `<p class="aside">${who} won ${one ? "another title" : "other titles"}.</p>`;
   return `<p class="aside">${who} ${one ? "is on track for another title" : "are on track for other titles"}.</p>`;
 }
 
@@ -199,7 +217,7 @@ function titleCard(title) {
       : '<p class="big">No champion</p>';
   }
   const rows = topRows(card, (value) => show(value, title.id), isFinal() ? "" : "On track");
-  return `<article class="title">${top}${champion}<p class="unit">${title.unit}s</p>${rows}${passedOver(card, "title")}${monthSoFar(title)}${full}</article>`;
+  return `<article class="title">${top}${champion}<p class="unit">${title.unit}s</p>${rows}${passedOver(card)}${monthSoFar(title)}${full}</article>`;
 }
 
 // --- Badges -----------------------------------------------------------------
@@ -212,14 +230,19 @@ function scalloped(badge) {
   return `<svg viewBox="0 0 124 124" aria-hidden="true"><g fill="${badge.color}">${bumps}<circle cx="62" cy="62" r="50"/></g><circle cx="62" cy="62" r="47" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>${badge.icon}</svg>`;
 }
 
+// Which line of the grid something sits on, with three badges to a row, or two on a phone.
+// The open badge's details take the even numbers, to land right under its row.
+const place = (index, extra) =>
+  `style="--wide:${Math.floor(index / 3) * 2 + extra};--slim:${Math.floor(index / 2) * 2 + extra}"`;
+
 function drawBadges() {
   const limits = data.badge_rules;
-  const cards = BADGES.map((badge) => {
+  const cards = BADGES.map((badge, i) => {
     const { winners, rows } = data.badges[badge.id];
     const best = rows.find((row) => winners.includes(row.name));
-    const holder = best ? safe(list(winners)) : "Up for grabs";
+    const holder = !best ? "Up for grabs" : winners.length > 3 ? `${winners.length} players` : safe(list(winners));
     const stat = best ? badge.holder(best.value, limits) : badge.needs(limits);
-    return `<button class="badge" data-badge="${badge.id}" aria-expanded="${badge.id === openBadge}">${scalloped(badge)}<span class="label">${badge.name}</span><span class="holder">${holder}</span><span class="stat">${stat}</span><span class="line">${badge.line}</span></button>`;
+    return `<button class="badge" ${place(i, 1)} data-badge="${badge.id}" aria-expanded="${badge.id === openBadge}">${scalloped(badge)}<span class="label">${badge.name}</span><span class="holder">${holder}</span><span class="stat">${stat}</span><span class="line">${badge.line}</span></button>`;
   }).join("");
 
   let detail = "";
@@ -230,7 +253,7 @@ function drawBadges() {
     const rows = card.rows.length
       ? topRows(card, badge.value, isFinal() ? "Winner" : "Holder", (row) => `<small>${badge.row(row)}</small>`)
       : '<p class="aside">Nobody qualifies yet.</p>';
-    detail = `<div id="badge-detail" class="${index > 1 ? "lower" : ""}"><h3>${badge.name}</h3><p>${badge.rule(limits)}</p>${rows}${passedOver(card, "badge")}</div>`;
+    detail = `<div id="badge-detail" ${place(index, 2)}><h3>${badge.name}</h3><p>${badge.rule(limits)}</p>${rows}</div>`;
   }
   $("badges").innerHTML = cards + detail;
 }
@@ -376,9 +399,18 @@ function drawMonths() {
 
 // --- Unlock lists and player pages ------------------------------------------
 
+const tierTag = (tier) => (tier ? `<b class="tier ${tier}">${tier}</b> ` : "");
+
+// A rare find gets a card of its own at the top of the feed.
+function alertRow(alert) {
+  const text = `<span>${tierTag(alert.tier)}</span><strong>${safe(alert.player)} ${isFinal() ? "got" : "just got"} a ${alert.percent}% achievement</strong><span>${safe(alert.name)}</span><br><small>${safe(alert.game)}, ${shortDay(alert.time)}</small>`;
+  if (!alert.description) return `<li class="alert">${text}</li>`;
+  return `<li class="alert"><details><summary>${text}</summary><p>${safe(alert.description)}</p></details></li>`;
+}
+
 function unlockRow(unlock, who) {
   const rarity = unlock.percent === null ? "rarity to come" : `${unlock.percent}% have it`;
-  const line = `<span class="right">${rarity}</span>${safe(unlock.name)}<br><small>${who ? safe(who) + " in " : ""}${safe(unlock.game)}, ${shortDay(unlock.time)}</small>`;
+  const line = `<span class="right">${tierTag(unlock.tier)}${rarity}</span>${safe(unlock.name)}<br><small>${who ? safe(who) + " in " : ""}${safe(unlock.game)}, ${shortDay(unlock.time)}</small>`;
   // Descriptions can spoil a story, so they wait behind a tap.
   if (!unlock.description) return `<li>${line}</li>`;
   return `<li><details><summary>${line}</summary><p>${safe(unlock.description)}</p></details></li>`;
@@ -389,7 +421,11 @@ const rowsOr = (rows, message) => rows.join("") || `<li class="empty">${message}
 function drawFeed() {
   const all = data.players.flatMap((p) => p.recent.map((unlock) => ({ unlock, name: p.name })));
   all.sort((a, b) => b.unlock.time - a.unlock.time);
-  $("feed").innerHTML = rowsOr(all.slice(0, 12).map((row) => unlockRow(row.unlock, row.name)), "The first unlock of the season will show up here.");
+  const alerted = ({ unlock, name }) =>
+    data.alerts.some((a) => a.player === name && a.time === unlock.time && a.game === unlock.game && a.name === unlock.name);
+  const rows = all.filter((row) => !alerted(row)).slice(0, 12 - data.alerts.length);
+  $("tiers").innerHTML = Object.entries(data.tiers).sort((a, b) => b[1] - a[1]).map(([tier, limit]) => `<span>${tierTag(tier)}${limit}% or less</span>`).join("");
+  $("feed").innerHTML = rowsOr([...data.alerts.map(alertRow), ...rows.map((row) => unlockRow(row.unlock, row.name))], "The first unlock of the season will show up here.");
 }
 
 function drawPlayer() {
@@ -418,11 +454,16 @@ function drawPlayer() {
 function drawRules() {
   const r = data.rules;
   const marks = r.finisher_milestones.map((m) => m + "%");
+  // The same sum as rarity_points() in score.py, for the examples.
+  const worth = (percent) => +Math.log2(100 / percent).toFixed(1);
+  const rare = r.rarity_floor_percent;
   const rules = [
-    ["The Grind", `One point per achievement, up to ${r.grind_max_per_game} from any one game.`],
-    ["The Connoisseur", `Your ${r.connoisseur_best_season} rarest unlocks of the year, or ${r.connoisseur_best_month} in a month. Each time an achievement is twice as rare, it’s worth one more point.`],
-    ["The Finisher", `A point each time you reach ${marks.slice(0, -1).join(", ")} or ${marks[marks.length - 1]} of a game with at least ${r.finisher_min_achievements} achievements.`],
-    ["One season title each", "The title with the biggest percentage lead is awarded first, and its winner steps aside for the rest. Monthly wins have no limit."],
+    ["The Grind", `Unlock the most achievements. Each one is worth 1 point, and any one game can give you up to ${r.grind_max_per_game}.`],
+    ["The Connoisseur", `Unlock the rarest achievements. Rarity is Steam’s own number: the share of everyone on Steam with the game who has that achievement, not just us. The rarer it is, the more it’s worth: ${worth(50)} point if 50% have it, ${worth(10)} if 10% do, ${worth(1)} if 1% do, and ${worth(rare)} at most (${rare}% or fewer). Your ${r.connoisseur_best_season} rarest of the season are added up, or your ${r.connoisseur_best_month} rarest for a monthly win.`],
+    ["The Finisher", `Get furthest through your games. You earn 1 point each time you reach ${marks.slice(0, -1).join(", ")} or ${marks[marks.length - 1]} of a game’s achievements. Progress from earlier years helps you get there, but only milestones reached this season score. The game needs at least ${r.finisher_min_achievements} achievements.`],
+    ["One title each", "Nobody can win two season titles. If you lead more than one, you get the one where your lead over second place is biggest, by percentage. The others go to the best of the remaining players. Ties share the title, and you can win as many months as you like."],
+    ["Badges", "These are for fun and don’t affect the titles. Tap a badge at the top of the page to see how to win it. You can hold as many as you like."],
+    ["What counts", "Achievements unlocked from January 1 to December 31, Pacific time. Scores update once a day."],
   ];
   $("rules").innerHTML = rules.map(([name, text]) => `<div><h3>${name}</h3><p>${text}</p></div>`).join("");
   if (data.excluded.length) {

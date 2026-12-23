@@ -72,8 +72,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 #badge-section { margin-top: clamp(28px, 4vw, 44px); }
 #badge-section h2 { font-size: 26px; }
 #badge-section h2 + p { color: inherit; margin-top: 2px; }
-.badges { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
-.badge { background: #fff8f2; color: #21160e; border-radius: 14px; padding: 12px 10px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; order: 1; }
+.badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.badge { background: #fff8f2; color: #21160e; border-radius: 14px; padding: 12px 10px 14px; text-align: center; display: flex; flex-direction: column; align-items: center; order: var(--wide); }
 .badge[aria-expanded=true] { box-shadow: 0 0 0 3px #21110a; }
 .badge:focus-visible, .title button:focus-visible { outline-color: #21110a; outline-offset: 4px; }
 .badge svg { width: 68px; height: 68px; flex: none; }
@@ -82,7 +82,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .badge .holder { font-weight: 800; font-size: 20px; line-height: 1.2; margin-top: 6px; overflow-wrap: anywhere; }
 .badge .stat { font-size: 15px; line-height: 1.35; }
 .badge .line { color: #6b5d52; font-size: 14px; line-height: 1.35; margin-top: auto; padding-top: 8px; }
-#badge-detail { grid-column: 1 / -1; order: 2; background: #fff8f2; color: #21160e; border-radius: 14px; padding: 16px 18px; }
+#badge-detail { grid-column: 1 / -1; order: var(--wide); background: #fff8f2; color: #21160e; border-radius: 14px; padding: 16px 18px; }
 #badge-detail > * { max-width: 68ch; }
 #badge-detail .top { margin-top: 8px; max-width: 520px; }
 #badge-detail .top li, #badge-detail .top li.first { font-size: 17px; }
@@ -128,6 +128,16 @@ button.name { padding: 0; }
 .log small, .log p { color: var(--dim); font-size: 14px; }
 .log .right { float: right; font-size: 14px; color: var(--dim); padding-left: 10px; }
 summary { cursor: pointer; }
+
+/* How rare an unlock is. The colors are the same day and night, and always come with the word. */
+.tier { display: inline-block; border-radius: 99px; padding: 0 9px; font-size: 13px; line-height: 1.6; font-weight: 700; text-transform: capitalize; color: #fff; }
+.rare { background: #1f6bcb; }
+.epic { background: #7a3fcb; }
+.legendary { background: #ffc02e; color: #21160e; }
+#tiers { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: 10px; font-size: 14px; color: var(--dim); }
+.log .alert { background: #21110a; color: #fff; border: 2px solid #ffc02e; border-radius: 14px; padding: 12px 16px; margin: 10px 0; }
+.log .alert strong { display: block; font-size: 20px; line-height: 1.25; margin: 6px 0 2px; }
+.log .alert small, .log .alert p { color: #e5d6c9; }
 .bar { display: grid; grid-template-columns: minmax(0, 10em) 1fr 2.4em; gap: 10px; align-items: center; margin-top: 10px; font-size: 15px; }
 .bar i { display: block; height: 16px; border-radius: 0 4px 4px 0; }
 .bar b { text-align: right; }
@@ -143,9 +153,7 @@ footer { color: var(--dim); font-size: 15px; }
   .badge { padding-inline: 6px; }
   .badge .holder { font-size: 17px; }
   .badges { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  /* Open the details right under the row that was tapped. */
-  .badge:nth-child(n+3) { order: 3; }
-  #badge-detail.lower { order: 4; }
+  .badge, #badge-detail { order: var(--slim); }
   .two, .rules { grid-template-columns: minmax(0, 1fr); }
   .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

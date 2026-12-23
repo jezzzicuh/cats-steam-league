@@ -22,16 +22,19 @@ Do not commit or push unless asked.
 Numbers live in `config/league.json`; voted-out games go in `config/exclusions.json` as
 `{"app_id": 1, "name": "...", "reason": "..."}`. Times are America/Los_Angeles.
 
-- **The Grind:** count of unlocks, max 50 per game per player (the earliest 50).
+- **The Grind:** count of unlocks, max 75 per game per player (the earliest 75).
 - **The Connoisseur:** sum of rarity points for a player's best 25 unlocks (best 10 for a
-  month). Points = `log2(100 / global_percent)`, with a floor of 0.5%. The 50 cap does not apply.
+  month). Points = `log2(100 / global_percent)`, with a floor of 0.5%. The per-game cap does not apply.
 - **The Finisher:** one point per milestone (25, 50, 75, 100% of a game's achievements, rounded up)
   whose reaching unlock was in the season. Games need at least 10 achievements.
 - **One season title per person:** repeatedly award the title with the biggest percentage lead among
   the titles and players left. Standings still show the real leaders. Months have no such limit.
-- **Badges:** Go to Bed, Commitment Issues, Allegedly Working, Touch Grass. One per person, given out
-  the same way as titles, and a title winner can hold one too. Limits are under `badges` in `config/league.json`;
+- **Badges:** Go to Bed, Commitment Issues, Allegedly Working, Touch Grass, Busy Day (most
+  unlocks in any 24 hours) and Bernie's Crew (everyone with an unlock at 1% or less). A player can hold any
+  number of badges, whatever titles they have. Limits are under `badges` in `config/league.json`;
   each rule is a small function in `src/score.py`. Work and late-night hours use the player's own `timezone`.
+- **Rarity tiers:** Legendary 1% or less, Epic 5%, Rare 10% (`rarity_tiers`). The three newest Legendary
+  unlocks from the last week are announced at the top of the feed.
 - Rarity is frozen once per season per achievement, for the whole group. Missing rarity
   scores 0 and is retried.
 - Ties share the title. Excluded games count for nothing.
